@@ -1,0 +1,23 @@
+name: A word is not found, or two words are confused
+description: Write in any language.
+labels: [language]
+body:
+  - type: input
+    id: language
+    attributes: { label: "Which language?" }
+    validations: { required: true }
+  - type: input
+    id: typed
+    attributes: { label: "What do people type?" }
+    validations: { required: true }
+  - type: input
+    id: stored
+    attributes: { label: "Which word is in the text?" }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: "What should happen?", options: [It should be found, It should not be found] }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Why?", description: 'For example: this letter is not on most keyboards.' }
