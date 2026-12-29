@@ -18,11 +18,15 @@ People leave out accents, swap look-alike letters and type on the wrong keyboard
 
 Stripping every mark is not the answer either. It turns दिन (day) and दान (donation) into the same word.
 
+<p align="center"><a href="https://n3k4a-edu.github.io/sameword/film-en.mp4"><img src="docs/film-en.jpg" alt="The number 74 above a keyboard with one key for each language, nearly all of them lit" width="80%"></a><br><a href="https://n3k4a-edu.github.io/sameword/film-en.mp4">Watch the film, 53 seconds</a></p>
+
 ## Use it
 
 ```sh
-npm install sameword
+npm install github:n3k4a-Edu/sameword
 ```
+
+It will be on npm soon. Until then, install it from here.
 
 ```js
 import { includes, filter, parts, find, same, fold } from 'sameword'
@@ -101,7 +105,7 @@ export default (text, typed) => mySearch([text], typed).length > 0
 ```
 
 ```sh
-npx sameword check ./my-search.js
+npx github:n3k4a-Edu/sameword check ./my-search.js
 ```
 
 ```

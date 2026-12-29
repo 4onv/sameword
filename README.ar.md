@@ -19,13 +19,21 @@
 
 وحذف كل العلامات ليس حلًّا، لأنه يجعل كلمتين هنديتين مختلفتين، दिन (يوم) و दान (تبرع)، كلمة واحدة.
 
+<p align="center"><a href="https://n3k4a-edu.github.io/sameword/film-ar.mp4"><img src="docs/film-ar.jpg" alt="الرقم 74 فوق لوحة مفاتيح فيها مفتاح لكل لغة، وكلها تقريبًا مضاءة" width="80%"></a><br><a href="https://n3k4a-edu.github.io/sameword/film-ar.mp4">شاهد الفيديو، 53 ثانية</a></p>
+
 ## الاستخدام
 
 </div>
 
 ```sh
-npm install sameword
+npm install github:n3k4a-Edu/sameword
 ```
+
+<div dir="rtl">
+
+سيكون على npm قريبًا. وحتى ذلك الحين ثبّته من هنا.
+
+</div>
 
 ```js
 import { includes, filter, parts, fold } from 'sameword'
@@ -99,7 +107,7 @@ export default (text, typed) => mySearch([text], typed).length > 0
 ```
 
 ```sh
-npx sameword check ./my-search.js
+npx github:n3k4a-Edu/sameword check ./my-search.js
 ```
 
 <div dir="rtl">
