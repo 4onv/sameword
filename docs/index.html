@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>sameword</title>
+<meta name="claude:search" content="Website of sameword, an open-source JavaScript library for search that finds a word however people type it, in 75 languages. A 3D keyboard with one key per language presses its keys as you type, beside a comparison with ordinary search, a ranking of popular search libraries, and code to copy. Yellow highlighter look, in eight languages.">
+<meta name="description" content="Search that finds the word however people type it, in 75 languages. And a test that shows which languages your search gets wrong.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="sameword">
+<meta property="og:description" content="Search that finds the word however people type it, in 75 languages.">
+<meta property="og:image" content="https://n3k4a-edu.github.io/sameword/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="hero">
+  <nav class="in">
+    <a class="logo" dir="ltr" href="#top" id="top"><mark>same</mark>word</a>
+    <a class="hide" href="#scores" data-t="navScores">Scores</a>
+    <a class="hide" href="#languages" data-t="navLanguages">Languages</a>
+    <a class="hide" href="#use" data-t="navUse">Use it</a>
+    <a href="https://github.com/n3k4a-Edu/sameword">GitHub</a>
+    <select id="lang" aria-label="Language"></select>
+  </nav>
+  <div class="in top">
+    <div class="say"><h1 data-t="title">Search that finds the word, however people type it</h1>
+    <p class="lead" data-t="lead">People leave out accents, swap look-alike letters and type on the wrong keyboard. Most search boxes then say there is nothing to find.</p></div>
+    <input id="q" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search">
+    <div class="two" aria-live="polite">
+      <div><h2 data-t="plain">Ordinary search</h2><div id="plain"></div></div>
+      <div><h2>sameword</h2><div id="ours"></div></div>
+    </div>
+  </div>
+  <div class="stage"><canvas id="keys" aria-hidden="true"></canvas><p id="hint" data-t="hint">One key for each language. Press one.</p></div>
+</header>
+
+<main>
+<section id="scores"><div class="in">
+  <h2 data-t="boardTitle">Popular search libraries get most languages wrong</h2>
+  <p class="soft" data-t="boardLead">Languages with every example right. Open a row to see what goes wrong.</p>
+  <p class="legend"><i></i><span data-t="alone">on its own</span><i class="y"></i><span data-t="together">with one line of sameword</span></p>
+  <div id="board"></div>
+  <p class="soft note"><span data-t="boardNote">The examples were written for this project, so sameword passes nearly all of them by design. Chinese needs an extra table. If a library deserves better settings, send them.</span> <a href="https://github.com/n3k4a-Edu/sameword/blob/main/scoreboard/engines.js">engines.js</a></p>
+</div></section>
+
+<section id="languages" class="tint"><div class="in">
+  <h2 data-t="langTitle">Is your language right?</h2>
+  <p data-t="langLead">Each language is one small file. If you read and write it, check the file, add what is missing, and put your name on it.</p>
+  <input id="find" dir="auto" autocomplete="off" spellcheck="false" aria-label="Find a language">
+  <div id="grid"></div>
+  <button id="all"></button>
+</div></section>
+
+<section id="use"><div class="in">
+  <h2 data-t="useTitle">Add it to the search you have</h2>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="code"><button id="copy" data-t="copy">Copy</button><pre dir="ltr"><code id="code"></code></pre></div>
+</div></section>
+
+<section class="ink"><div class="in split">
+  <div><h2 data-t="checkTitle">Test your own search</h2>
+  <p data-t="checkLead">Export a function that says whether a typed word is found in a text. The test tells you which languages it gets wrong, and why.</p></div>
+  <pre dir="ltr"><code>$ npx sameword check ./my-search.js
+
+Polish (pl)
+  "lodz" does not find "Łódź": ł has no Unicode
+  decomposition, so stripping marks does not help
+Hindi (hi)
+  "दिन" wrongly finds "दान": day, donation</code></pre>
+</div></section>
+</main>
+<footer><div class="in"><span>sameword · MIT</span><a href="https://github.com/n3k4a-Edu/sameword/blob/main/CONTRIBUTING.md" data-t="contribute">Contribute</a><a href="https://github.com/n3k4a-Edu">Adham Gamal</a></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
