@@ -1,0 +1,14 @@
+{
+  "language": "Korean",
+  "native": "한국어",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "서울", "stored": "\u1109\u1165\u110b\u116e\u11af", "why": "file names from a Mac are decomposed" },
+    { "typed": "ㅅㅇ", "stored": "서울", "why": "people search by first consonants" },
+    { "typed": "서우", "stored": "서울", "why": "the last syllable is still being typed" }
+  ],
+  "different": [
+    { "typed": "산", "stored": "상", "why": "mountain, prize" },
+    { "typed": "발", "stored": "밤", "why": "foot, night" }
+  ]
+}

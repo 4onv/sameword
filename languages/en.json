@@ -1,0 +1,14 @@
+{
+  "language": "English",
+  "native": "English",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "cafe", "stored": "café", "why": "accent left out" },
+    { "typed": "obrien", "stored": "O’Brien", "why": "the apostrophe is left out" },
+    { "typed": "don't", "stored": "don’t", "why": "typed and typographic apostrophes" },
+    { "typed": "co-op", "stored": "co‑op", "why": "a hyphen that does not break the line" }
+  ],
+  "different": [
+    { "typed": "cat", "stored": "cut", "why": "two words" }
+  ]
+}

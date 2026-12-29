@@ -1,0 +1,11 @@
+{
+  "language": "Hungarian",
+  "native": "Magyar",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "gyozo", "stored": "Győző", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "kutya", "stored": "kacsa", "why": "dog, duck" }
+  ]
+}

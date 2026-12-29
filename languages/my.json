@@ -1,0 +1,9 @@
+{
+  "language": "Burmese",
+  "native": "မြန်မာ",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "123", "stored": "၁၂၃", "why": "Burmese digits" }
+  ],
+  "different": []
+}

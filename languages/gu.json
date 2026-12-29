@@ -1,0 +1,11 @@
+{
+  "language": "Gujarati",
+  "native": "ગુજરાતી",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "123", "stored": "૧૨૩", "why": "Gujarati digits" }
+  ],
+  "different": [
+    { "typed": "દિન", "stored": "દાન", "why": "day, donation" }
+  ]
+}

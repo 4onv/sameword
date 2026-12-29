@@ -1,0 +1,12 @@
+{
+  "language": "Uzbek",
+  "native": "Oʻzbekcha",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "ozbekiston", "stored": "Oʻzbekiston", "why": "the turned comma is left out" },
+    { "typed": "o'zbek", "stored": "oʻzbek", "why": "an apostrophe is typed for the turned comma" }
+  ],
+  "different": [
+    { "typed": "bir", "stored": "bor", "why": "one, there is" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "language": "Tamil",
+  "native": "தமிழ்",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "கொடு", "stored": "\u0b95\u0bc6\u0bbe\u0b9f\u0bc1", "why": "one vowel sign or two" }
+  ],
+  "different": [
+    { "typed": "மலை", "stored": "மாலை", "why": "mountain, evening" }
+  ]
+}

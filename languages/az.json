@@ -1,0 +1,13 @@
+{
+  "language": "Azerbaijani",
+  "native": "Azərbaycanca",
+  "reviewedBy": [],
+  "letters": { "ə": "e" },
+  "same": [
+    { "typed": "azerbaycan", "stored": "Azərbaycan", "why": "ə has no Unicode decomposition, so stripping marks does not help" },
+    { "typed": "baki", "stored": "Bakı", "why": "an English keyboard has no ı" }
+  ],
+  "different": [
+    { "typed": "at", "stored": "ot", "why": "horse, grass" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "language": "Marathi",
+  "native": "मराठी",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "मुंबई", "stored": "मुम्बई", "why": "both spellings are in use" }
+  ],
+  "different": [
+    { "typed": "मन", "stored": "मान", "why": "mind, honour" }
+  ]
+}

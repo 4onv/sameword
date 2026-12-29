@@ -1,0 +1,14 @@
+{
+  "language": "Croatian",
+  "native": "Hrvatski",
+  "reviewedBy": [],
+  "letters": { "đ": "d" },
+  "also": { "đ": "dj" },
+  "same": [
+    { "typed": "dakovo", "stored": "Đakovo", "why": "đ has no Unicode decomposition, so stripping marks does not help" },
+    { "typed": "djakovo", "stored": "Đakovo", "why": "đ is typed dj" }
+  ],
+  "different": [
+    { "typed": "kosa", "stored": "koza", "why": "hair, goat" }
+  ]
+}

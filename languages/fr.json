@@ -1,0 +1,15 @@
+{
+  "language": "French",
+  "native": "Français",
+  "reviewedBy": [],
+  "letters": { "œ": "oe", "æ": "ae" },
+  "same": [
+    { "typed": "coeur", "stored": "cœur", "why": "œ is not on the keyboard" },
+    { "typed": "ecole", "stored": "École", "why": "accents are left out of capitals" },
+    { "typed": "l'été", "stored": "l’été", "why": "typed and typographic apostrophes" },
+    { "typed": "noel", "stored": "Noël", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "pain", "stored": "bain", "why": "bread, bath" }
+  ]
+}

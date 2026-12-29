@@ -1,0 +1,13 @@
+{
+  "language": "Belarusian",
+  "native": "Беларуская",
+  "reviewedBy": [],
+  "keep": "ў",
+  "same": [
+    { "typed": "сям'я", "stored": "сям’я", "why": "several apostrophes are in use" },
+    { "typed": "елка", "stored": "ёлка", "why": "ё without its dots" }
+  ],
+  "different": [
+    { "typed": "кот", "stored": "кут", "why": "cat, corner" }
+  ]
+}

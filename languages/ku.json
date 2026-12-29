@@ -1,0 +1,9 @@
+{
+  "language": "Kurmanji Kurdish",
+  "native": "Kurdî",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "kurdi", "stored": "Kurdî", "why": "accent left out" }
+  ],
+  "different": []
+}

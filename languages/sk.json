@@ -1,0 +1,11 @@
+{
+  "language": "Slovak",
+  "native": "Slovenčina",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "dakujem", "stored": "Ďakujem", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "pes", "stored": "les", "why": "dog, forest" }
+  ]
+}

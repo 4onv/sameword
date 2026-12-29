@@ -1,0 +1,12 @@
+{
+  "language": "Spanish",
+  "native": "Español",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "nino", "stored": "niño", "why": "an English keyboard has no ñ" },
+    { "typed": "jose", "stored": "José", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "pero", "stored": "peso", "why": "but, weight" }
+  ]
+}

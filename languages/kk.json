@@ -1,0 +1,10 @@
+{
+  "language": "Kazakh",
+  "native": "Қазақша",
+  "reviewedBy": [],
+  "letters": { "қ": "к", "ғ": "г", "ң": "н", "ө": "о", "ұ": "у", "ү": "у", "һ": "х", "ә": "а" },
+  "same": [
+    { "typed": "казакстан", "stored": "Қазақстан", "why": "a Russian keyboard has no қ" }
+  ],
+  "different": []
+}

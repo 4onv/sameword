@@ -1,0 +1,14 @@
+{
+  "language": "Amharic",
+  "native": "አማርኛ",
+  "reviewedBy": [],
+  "letters": { "ሐ": "ሀ", "ሑ": "ሁ", "ሒ": "ሂ", "ሓ": "ሀ", "ሔ": "ሄ", "ሕ": "ህ", "ሖ": "ሆ", "ኀ": "ሀ", "ኁ": "ሁ", "ኂ": "ሂ", "ኃ": "ሀ", "ኄ": "ሄ", "ኅ": "ህ", "ኆ": "ሆ", "ሠ": "ሰ", "ሡ": "ሱ", "ሢ": "ሲ", "ሣ": "ሳ", "ሤ": "ሴ", "ሥ": "ስ", "ሦ": "ሶ", "ዐ": "አ", "ዑ": "ኡ", "ዒ": "ኢ", "ዓ": "አ", "ዔ": "ኤ", "ዕ": "እ", "ዖ": "ኦ", "ፀ": "ጸ", "ፁ": "ጹ", "ፂ": "ጺ", "ፃ": "ጻ", "ፄ": "ጼ", "ፅ": "ጽ", "ፆ": "ጾ", "ሃ": "ሀ", "ኣ": "አ" },
+  "same": [
+    { "typed": "ጸሀይ", "stored": "ፀሐይ", "why": "letters that sound alike are swapped" },
+    { "typed": "ሰላም", "stored": "ሠላም", "why": "letters that sound alike are swapped" },
+    { "typed": "ሃገር", "stored": "ሀገር", "why": "two forms of h are swapped" }
+  ],
+  "different": [
+    { "typed": "ልብ", "stored": "ልጅ", "why": "heart, child" }
+  ]
+}

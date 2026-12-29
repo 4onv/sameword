@@ -1,0 +1,14 @@
+{
+  "language": "Danish",
+  "native": "Dansk",
+  "reviewedBy": [],
+  "letters": { "ø": "o" },
+  "also": { "ø": "oe", "å": "aa" },
+  "same": [
+    { "typed": "kobenhavn", "stored": "København", "why": "ø has no Unicode decomposition, so stripping marks does not help" },
+    { "typed": "aarhus", "stored": "Århus", "why": "å is typed aa" }
+  ],
+  "different": [
+    { "typed": "hund", "stored": "hånd", "why": "dog, hand" }
+  ]
+}

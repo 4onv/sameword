@@ -1,0 +1,15 @@
+{
+  "language": "Turkish",
+  "native": "Türkçe",
+  "reviewedBy": [],
+  "letters": { "ı": "i" },
+  "same": [
+    { "typed": "istanbul", "stored": "İstanbul", "why": "the capital of i has a dot" },
+    { "typed": "ışık", "stored": "IŞIK", "why": "the capital of ı has no dot" },
+    { "typed": "isik", "stored": "ışık", "why": "an English keyboard has no ı or ş" },
+    { "typed": "sehir", "stored": "şehir", "why": "an English keyboard has no ş" }
+  ],
+  "different": [
+    { "typed": "el", "stored": "al", "why": "hand, take" }
+  ]
+}

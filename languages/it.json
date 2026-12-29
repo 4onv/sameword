@@ -1,0 +1,12 @@
+{
+  "language": "Italian",
+  "native": "Italiano",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "perche", "stored": "perché", "why": "accent left out" },
+    { "typed": "citta", "stored": "città", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "casa", "stored": "cassa", "why": "house, cash desk" }
+  ]
+}

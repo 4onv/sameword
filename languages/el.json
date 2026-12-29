@@ -1,0 +1,14 @@
+{
+  "language": "Greek",
+  "native": "Ελληνικά",
+  "reviewedBy": [],
+  "letters": { "ς": "σ" },
+  "same": [
+    { "typed": "αθηνα", "stored": "Αθήνα", "why": "the tonos is left out" },
+    { "typed": "ΑΘΗΝΑ", "stored": "Αθήνα", "why": "capitals have no tonos" },
+    { "typed": "οδοσ", "stored": "οδός", "why": "final sigma" }
+  ],
+  "different": [
+    { "typed": "πόδι", "stored": "παιδί", "why": "foot, child" }
+  ]
+}

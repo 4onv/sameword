@@ -1,0 +1,11 @@
+{
+  "language": "Filipino",
+  "native": "Filipino",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "paranaque", "stored": "Parañaque", "why": "an English keyboard has no ñ" }
+  ],
+  "different": [
+    { "typed": "pusa", "stored": "puso", "why": "cat, heart" }
+  ]
+}

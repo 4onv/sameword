@@ -1,0 +1,11 @@
+{
+  "language": "Czech",
+  "native": "Čeština",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "prilis", "stored": "příliš", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "pes", "stored": "les", "why": "dog, forest" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "language": "Khmer",
+  "native": "ខ្មែរ",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "ភាសាខ្មែរ", "stored": "\u1797\u17b6\u179f\u17b6\u200b\u1781\u17d2\u1798\u17c2\u179a", "why": "an invisible space between words" },
+    { "typed": "123", "stored": "១២៣", "why": "Khmer digits" }
+  ],
+  "different": []
+}

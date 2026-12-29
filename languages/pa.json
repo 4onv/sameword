@@ -1,0 +1,12 @@
+{
+  "language": "Punjabi",
+  "native": "ਪੰਜਾਬੀ",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "\u0a36\u0a39\u0a3f\u0a30", "stored": "ਸ਼ਹਿਰ", "why": "one character or two for the same letter" },
+    { "typed": "123", "stored": "੧੨੩", "why": "Gurmukhi digits" }
+  ],
+  "different": [
+    { "typed": "ਦਿਨ", "stored": "ਦਾਨ", "why": "day, donation" }
+  ]
+}

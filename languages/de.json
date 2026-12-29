@@ -1,0 +1,16 @@
+{
+  "language": "German",
+  "native": "Deutsch",
+  "reviewedBy": [],
+  "letters": { "ß": "ss" },
+  "also": { "ä": "ae", "ö": "oe", "ü": "ue" },
+  "same": [
+    { "typed": "strasse", "stored": "Straße", "why": "ß is typed ss" },
+    { "typed": "muller", "stored": "Müller", "why": "the umlaut is left out" },
+    { "typed": "mueller", "stored": "Müller", "why": "ü is typed ue" },
+    { "typed": "koeln", "stored": "Köln", "why": "ö is typed oe" }
+  ],
+  "different": [
+    { "typed": "hund", "stored": "Hand", "why": "dog, hand" }
+  ]
+}

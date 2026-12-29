@@ -1,0 +1,9 @@
+{
+  "language": "Albanian",
+  "native": "Shqip",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "shqiperi", "stored": "Shqipëri", "why": "ë without its dots" }
+  ],
+  "different": []
+}

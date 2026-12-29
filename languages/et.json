@@ -1,0 +1,11 @@
+{
+  "language": "Estonian",
+  "native": "Eesti",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "sober", "stored": "sõber", "why": "an English keyboard has no õ" }
+  ],
+  "different": [
+    { "typed": "kass", "stored": "koer", "why": "cat, dog" }
+  ]
+}

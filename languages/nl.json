@@ -1,0 +1,12 @@
+{
+  "language": "Dutch",
+  "native": "Nederlands",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "ijsland", "stored": "Ĳsland", "why": "one character for ij" },
+    { "typed": "een", "stored": "één", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "man", "stored": "maan", "why": "man, moon" }
+  ]
+}

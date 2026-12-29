@@ -1,0 +1,9 @@
+{
+  "language": "Tongan",
+  "native": "Lea faka-Tonga",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "tuipulotu", "stored": "Tuʻipulotu", "why": "the glottal stop is left out" }
+  ],
+  "different": []
+}

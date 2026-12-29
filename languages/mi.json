@@ -1,0 +1,13 @@
+{
+  "language": "Māori",
+  "native": "Te reo Māori",
+  "reviewedBy": [],
+  "also": { "ā": "aa", "ē": "ee", "ī": "ii", "ō": "oo", "ū": "uu" },
+  "same": [
+    { "typed": "maori", "stored": "Māori", "why": "the macron is left out" },
+    { "typed": "maaori", "stored": "Māori", "why": "long vowels are typed twice" }
+  ],
+  "different": [
+    { "typed": "kuri", "stored": "kura", "why": "dog, school" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "language": "Hausa",
+  "native": "Hausa",
+  "reviewedBy": [],
+  "letters": { "ƙ": "k", "ɗ": "d", "ɓ": "b", "ƴ": "y" },
+  "same": [
+    { "typed": "kasa", "stored": "ƙasa", "why": "hooked letters have no Unicode decomposition" },
+    { "typed": "barna", "stored": "ɓarna", "why": "hooked letters have no Unicode decomposition" }
+  ],
+  "different": []
+}

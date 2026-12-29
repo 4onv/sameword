@@ -1,0 +1,9 @@
+{
+  "language": "Lithuanian",
+  "native": "Lietuvių",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "siauliai", "stored": "Šiauliai", "why": "accent left out" }
+  ],
+  "different": []
+}

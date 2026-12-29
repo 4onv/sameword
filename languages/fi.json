@@ -1,0 +1,11 @@
+{
+  "language": "Finnish",
+  "native": "Suomi",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "aiti", "stored": "äiti", "why": "an English keyboard has no ä" }
+  ],
+  "different": [
+    { "typed": "tuli", "stored": "tuuli", "why": "fire, wind" }
+  ]
+}

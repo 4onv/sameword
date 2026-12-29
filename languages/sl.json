@@ -1,0 +1,11 @@
+{
+  "language": "Slovenian",
+  "native": "Slovenščina",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "cebela", "stored": "čebela", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "mačka", "stored": "muca", "why": "two words for cat" }
+  ]
+}

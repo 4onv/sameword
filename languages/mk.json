@@ -1,0 +1,12 @@
+{
+  "language": "Macedonian",
+  "native": "Македонски",
+  "reviewedBy": [],
+  "keep": "ќѓ",
+  "same": [
+    { "typed": "се", "stored": "сѐ", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "кука", "stored": "куќа", "why": "hook, house" }
+  ]
+}

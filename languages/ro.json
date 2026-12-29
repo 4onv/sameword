@@ -1,0 +1,12 @@
+{
+  "language": "Romanian",
+  "native": "Română",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "brașov", "stored": "Braşov", "why": "comma below, and the cedilla of older text" },
+    { "typed": "stefan", "stored": "Ștefan", "why": "the comma is left out" }
+  ],
+  "different": [
+    { "typed": "casa", "stored": "masa", "why": "the house, the table" }
+  ]
+}

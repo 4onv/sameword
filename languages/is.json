@@ -1,0 +1,13 @@
+{
+  "language": "Icelandic",
+  "native": "Íslenska",
+  "reviewedBy": [],
+  "letters": { "þ": "th", "ð": "d" },
+  "same": [
+    { "typed": "thor", "stored": "Þór", "why": "þ is typed th" },
+    { "typed": "gudrun", "stored": "Guðrún", "why": "ð has no Unicode decomposition, so stripping marks does not help" }
+  ],
+  "different": [
+    { "typed": "hús", "stored": "hás", "why": "house, hoarse" }
+  ]
+}

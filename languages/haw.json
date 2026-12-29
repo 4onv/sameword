@@ -1,0 +1,10 @@
+{
+  "language": "Hawaiian",
+  "native": "ʻŌlelo Hawaiʻi",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "hawaii", "stored": "Hawaiʻi", "why": "the ʻokina is left out" },
+    { "typed": "hawai'i", "stored": "Hawaiʻi", "why": "an apostrophe is typed for the ʻokina" }
+  ],
+  "different": []
+}

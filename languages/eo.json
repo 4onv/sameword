@@ -1,0 +1,13 @@
+{
+  "language": "Esperanto",
+  "native": "Esperanto",
+  "reviewedBy": [],
+  "also": { "ĉ": "cx", "ĝ": "gx", "ĥ": "hx", "ĵ": "jx", "ŝ": "sx", "ŭ": "ux" },
+  "same": [
+    { "typed": "cu", "stored": "ĉu", "why": "the circumflex is left out" },
+    { "typed": "cxu", "stored": "ĉu", "why": "the x-system" }
+  ],
+  "different": [
+    { "typed": "hundo", "stored": "kato", "why": "dog, cat" }
+  ]
+}

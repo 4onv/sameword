@@ -1,0 +1,13 @@
+{
+  "language": "Polish",
+  "native": "Polski",
+  "reviewedBy": [],
+  "letters": { "ł": "l" },
+  "same": [
+    { "typed": "lodz", "stored": "Łódź", "why": "ł has no Unicode decomposition, so stripping marks does not help" },
+    { "typed": "zolty", "stored": "żółty", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "kot", "stored": "kod", "why": "cat, code" }
+  ]
+}

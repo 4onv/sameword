@@ -1,0 +1,10 @@
+{
+  "language": "Akan",
+  "native": "Akan",
+  "reviewedBy": [],
+  "letters": { "ɔ": "o", "ɛ": "e" },
+  "same": [
+    { "typed": "odo", "stored": "ɔdɔ", "why": "open vowels are typed as o and e" }
+  ],
+  "different": []
+}

@@ -1,0 +1,14 @@
+{
+  "language": "Serbian",
+  "native": "Српски",
+  "reviewedBy": [],
+  "also": { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ж": "z", "з": "z", "и": "i", "ј": "j", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "ћ": "c", "у": "u", "ф": "f", "х": "h", "ц": "c", "ч": "c", "ш": "s", "ђ": "dj", "љ": "lj", "њ": "nj", "џ": "dz" },
+  "same": [
+    { "typed": "beograd", "stored": "Београд", "why": "Serbian is written in two alphabets" },
+    { "typed": "novi sad", "stored": "Нови Сад", "why": "Serbian is written in two alphabets" },
+    { "typed": "djordje", "stored": "Ђорђе", "why": "ђ is typed dj" }
+  ],
+  "different": [
+    { "typed": "коса", "stored": "коза", "why": "hair, goat" }
+  ]
+}

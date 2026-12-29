@@ -1,0 +1,11 @@
+{
+  "language": "Kannada",
+  "native": "ಕನ್ನಡ",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "123", "stored": "೧೨೩", "why": "Kannada digits" }
+  ],
+  "different": [
+    { "typed": "ಹಾಲು", "stored": "ಹುಲಿ", "why": "milk, tiger" }
+  ]
+}

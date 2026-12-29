@@ -1,0 +1,12 @@
+{
+  "language": "Malayalam",
+  "native": "മലയാളം",
+  "reviewedBy": [],
+  "letters": { "ൺ": "ണ്", "ൻ": "ന്", "ർ": "ര്", "ൽ": "ല്", "ൾ": "ള്" },
+  "same": [
+    { "typed": "അവൻ", "stored": "\u0d05\u0d35\u0d28\u0d4d\u200d", "why": "a chillu letter has an old and a new encoding" }
+  ],
+  "different": [
+    { "typed": "പാൽ", "stored": "പുലി", "why": "milk, tiger" }
+  ]
+}

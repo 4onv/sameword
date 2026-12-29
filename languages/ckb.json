@@ -1,0 +1,10 @@
+{
+  "language": "Central Kurdish",
+  "native": "کوردی",
+  "reviewedBy": [],
+  "letters": { "ە": "ه" },
+  "same": [
+    { "typed": "کوردستان", "stored": "كوردستان", "why": "keheh and Arabic kaf look the same" }
+  ],
+  "different": []
+}

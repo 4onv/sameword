@@ -1,0 +1,10 @@
+{
+  "language": "Maltese",
+  "native": "Malti",
+  "reviewedBy": [],
+  "letters": { "ħ": "h" },
+  "same": [
+    { "typed": "hamrun", "stored": "Ħamrun", "why": "ħ has no Unicode decomposition, so stripping marks does not help" }
+  ],
+  "different": []
+}

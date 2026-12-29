@@ -1,0 +1,11 @@
+{
+  "language": "Georgian",
+  "native": "ქართული",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "საქართველო", "stored": "ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ", "why": "capitals added to Unicode in 2018" }
+  ],
+  "different": [
+    { "typed": "კატა", "stored": "კაცი", "why": "cat, man" }
+  ]
+}

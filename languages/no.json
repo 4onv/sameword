@@ -1,0 +1,12 @@
+{
+  "language": "Norwegian",
+  "native": "Norsk",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "tromso", "stored": "Tromsø", "why": "ø has no Unicode decomposition, so stripping marks does not help" },
+    { "typed": "alesund", "stored": "Ålesund", "why": "å without its ring" }
+  ],
+  "different": [
+    { "typed": "hund", "stored": "hånd", "why": "dog, hand" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "language": "Chinese",
+  "native": "中文",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "汉语", "stored": "漢語", "why": "simplified finds traditional" },
+    { "typed": "台灣", "stored": "台湾", "why": "traditional finds simplified" },
+    { "typed": "123", "stored": "１２３", "why": "full-width digits" }
+  ],
+  "different": [
+    { "typed": "大", "stored": "太", "why": "big, too" },
+    { "typed": "人", "stored": "入", "why": "person, enter" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "language": "Hindi",
+  "native": "हिन्दी",
+  "reviewedBy": [],
+  "letters": { "ँ": "ं" },
+  "same": [
+    { "typed": "फिल्म", "stored": "फ़िल्म", "why": "the nukta dot is often left out" },
+    { "typed": "हिंदी", "stored": "हिन्दी", "why": "both spellings are correct" },
+    { "typed": "चांद", "stored": "चाँद", "why": "the dot is typed for the moon-dot" },
+    { "typed": "123", "stored": "१२३", "why": "Devanagari digits" }
+  ],
+  "different": [
+    { "typed": "दिन", "stored": "दान", "why": "day, donation" },
+    { "typed": "कल", "stored": "काल", "why": "yesterday, era" },
+    { "typed": "मेला", "stored": "माला", "why": "fair, garland" }
+  ]
+}

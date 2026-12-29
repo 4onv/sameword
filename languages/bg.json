@@ -1,0 +1,11 @@
+{
+  "language": "Bulgarian",
+  "native": "Български",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "замък", "stored": "за́мък", "why": "a stress mark in a dictionary" }
+  ],
+  "different": [
+    { "typed": "мои", "stored": "мой", "why": "my (plural), my" }
+  ]
+}

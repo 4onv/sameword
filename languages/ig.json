@@ -1,0 +1,9 @@
+{
+  "language": "Igbo",
+  "native": "Igbo",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "ndi", "stored": "ndị", "why": "the dot below is left out" }
+  ],
+  "different": []
+}

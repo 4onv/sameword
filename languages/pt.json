@@ -1,0 +1,12 @@
+{
+  "language": "Portuguese",
+  "native": "Português",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "sao paulo", "stored": "São Paulo", "why": "tilde left out" },
+    { "typed": "acao", "stored": "ação", "why": "cedilla and tilde left out" }
+  ],
+  "different": [
+    { "typed": "pato", "stored": "peto", "why": "duck, breastplate" }
+  ]
+}

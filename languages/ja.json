@@ -1,0 +1,15 @@
+{
+  "language": "Japanese",
+  "native": "日本語",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "とうきょう", "stored": "トウキョウ", "why": "hiragana finds katakana" },
+    { "typed": "カフェ", "stored": "ｶﾌｪ", "why": "half-width katakana" },
+    { "typed": "ガス", "stored": "ｶﾞｽ", "why": "half-width voicing is a separate character" },
+    { "typed": "abc", "stored": "ＡＢＣ", "why": "full-width letters" }
+  ],
+  "different": [
+    { "typed": "かき", "stored": "かぎ", "why": "persimmon, key" },
+    { "typed": "はん", "stored": "ぱん", "why": "half, bread" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "language": "Telugu",
+  "native": "తెలుగు",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "123", "stored": "౧౨౩", "why": "Telugu digits" }
+  ],
+  "different": [
+    { "typed": "పాలు", "stored": "పులి", "why": "milk, tiger" }
+  ]
+}

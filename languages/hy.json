@@ -1,0 +1,11 @@
+{
+  "language": "Armenian",
+  "native": "Հայերեն",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "երեւան", "stored": "Երևան", "why": "the և ligature and its two letters" }
+  ],
+  "different": [
+    { "typed": "տուն", "stored": "տոն", "why": "house, holiday" }
+  ]
+}

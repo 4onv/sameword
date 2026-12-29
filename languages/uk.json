@@ -1,0 +1,14 @@
+{
+  "language": "Ukrainian",
+  "native": "Українська",
+  "reviewedBy": [],
+  "letters": { "ґ": "г" },
+  "keep": "ї",
+  "same": [
+    { "typed": "п'ять", "stored": "п’ять", "why": "several apostrophes are in use" },
+    { "typed": "ганок", "stored": "ґанок", "why": "ґ is often written г" }
+  ],
+  "different": [
+    { "typed": "кит", "stored": "кіт", "why": "whale, cat" }
+  ]
+}

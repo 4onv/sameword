@@ -1,0 +1,14 @@
+{
+  "language": "Russian",
+  "native": "Русский",
+  "reviewedBy": [],
+  "keep": "й",
+  "same": [
+    { "typed": "елка", "stored": "ёлка", "why": "ё is usually written е" },
+    { "typed": "замок", "stored": "за́мок", "why": "a stress mark in a dictionary" }
+  ],
+  "different": [
+    { "typed": "кот", "stored": "код", "why": "cat, code" },
+    { "typed": "мои", "stored": "мой", "why": "my (plural), my" }
+  ]
+}

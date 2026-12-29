@@ -1,0 +1,11 @@
+{
+  "language": "Catalan",
+  "native": "Català",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "parallel", "stored": "paral·lel", "why": "the middle dot is left out" }
+  ],
+  "different": [
+    { "typed": "gat", "stored": "got", "why": "cat, glass" }
+  ]
+}

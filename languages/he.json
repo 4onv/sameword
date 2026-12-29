@@ -1,0 +1,16 @@
+{
+  "language": "Hebrew",
+  "native": "עברית",
+  "reviewedBy": [],
+  "letters": { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" },
+  "same": [
+    { "typed": "שלום", "stored": "שָׁלוֹם", "why": "vowel points are never typed" },
+    { "typed": "צהל", "stored": "צה״ל", "why": "the abbreviation mark is left out" },
+    { "typed": "צה\"ל", "stored": "צה״ל", "why": "a double quote is typed for the abbreviation mark" },
+    { "typed": "בן-גוריון", "stored": "בן־גוריון", "why": "a hyphen is typed for the maqaf" }
+  ],
+  "different": [
+    { "typed": "בית", "stored": "בת", "why": "house, daughter" },
+    { "typed": "אור", "stored": "עור", "why": "light, skin" }
+  ]
+}

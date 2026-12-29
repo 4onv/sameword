@@ -1,0 +1,11 @@
+{
+  "language": "Latvian",
+  "native": "Latviešu",
+  "reviewedBy": [],
+  "same": [
+    { "typed": "riga", "stored": "Rīga", "why": "accent left out" }
+  ],
+  "different": [
+    { "typed": "suns", "stored": "sens", "why": "dog, ancient" }
+  ]
+}
