@@ -1,0 +1,7 @@
+sameword
+Copyright (c) 2026 Adham Gamal. MIT license.
+
+src/chinese.js holds a character table made from Open Chinese Convert (OpenCC),
+https://github.com/BYVoid/OpenCC, licensed under the Apache License 2.0,
+http://www.apache.org/licenses/LICENSE-2.0. The table was reduced to single
+characters and joined into one line.

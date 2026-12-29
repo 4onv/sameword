@@ -1,0 +1,31 @@
+{
+  "name": "sameword",
+  "version": "0.1.0",
+  "description": "Search that finds the word however people type it, in 75 languages. And a test that shows which languages your search gets wrong.",
+  "keywords": ["search", "accent-insensitive", "diacritics", "remove-accents", "i18n", "internationalization", "unicode", "normalize", "arabic", "hebrew", "persian", "turkish", "hindi", "japanese", "korean", "chinese", "vietnamese", "highlight", "filter", "autocomplete", "combobox", "cmdk", "fuse.js", "match-sorter", "conformance", "test-suite"],
+  "license": "MIT",
+  "author": "Adham Gamal (https://github.com/n3k4a-Edu)",
+  "repository": { "type": "git", "url": "git+https://github.com/n3k4a-Edu/sameword.git" },
+  "homepage": "https://n3k4a-edu.github.io/sameword/",
+  "bugs": "https://github.com/n3k4a-Edu/sameword/issues",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./adapters": { "types": "./src/adapters.d.ts", "default": "./src/adapters.js" },
+    "./check": { "types": "./src/check.d.ts", "default": "./src/check.js" },
+    "./chinese": { "types": "./src/chinese.d.ts", "default": "./src/chinese.js" },
+    "./languages/*.json": "./languages/*.json",
+    "./package.json": "./package.json"
+  },
+  "bin": { "sameword": "bin/sameword.js" },
+  "files": ["src", "languages", "bin", "NOTICE"],
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "build": "node scripts/build.js && node scripts/site.js",
+    "test": "node --test",
+    "types": "npx --yes -p typescript@5 tsc -p test",
+    "scoreboard": "cd scoreboard && npm install --ignore-scripts --no-audit --no-fund && node run.js && cd .. && npm run build"
+  }
+}
