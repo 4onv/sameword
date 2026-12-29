@@ -128,7 +128,7 @@ The examples are plain JSON in [languages/](languages), so you can use them from
 
 ## Is your language right?
 
-Each language is one small file. None has been checked by a native speaker yet, and that is the most useful thing you can do here. [CONTRIBUTING.md](CONTRIBUTING.md) shows how. It takes a few minutes and no setup.
+Each language is one small file. None has been checked by a native speaker yet, and that is the most useful thing you can do here. Pick your language from the [open issues](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one lists the examples to check. [CONTRIBUTING.md](CONTRIBUTING.md) has the details. It takes a few minutes and no setup.
 
 ## What it does not do
 

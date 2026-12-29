@@ -114,7 +114,7 @@ npx github:n3k4a-Edu/sameword check ./my-search.js
 
 ## هل لغتك صحيحة هنا؟
 
-كل لغة ملف صغير واحد، ولم يراجع أي ملف منها أحد من أهل اللغة بعد. وهذه أنفع مساهمة يمكنك تقديمها. الطريقة في [CONTRIBUTING.md](CONTRIBUTING.md)، ولا تحتاج إلى تثبيت أي شيء.
+كل لغة ملف صغير واحد، ولم يراجع أي ملف منها أحد من أهل اللغة بعد. وهذه أنفع مساهمة يمكنك تقديمها. اختر لغتك من [الطلبات المفتوحة](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)، ففي كل طلب الأمثلة التي تحتاج إلى مراجعة. والتفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md)، ولا تحتاج إلى تثبيت أي شيء.
 
 ## الرخصة
 

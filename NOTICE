@@ -5,3 +5,6 @@ src/chinese.js holds a character table made from Open Chinese Convert (OpenCC),
 https://github.com/BYVoid/OpenCC, licensed under the Apache License 2.0,
 http://www.apache.org/licenses/LICENSE-2.0. The table was reduced to single
 characters and joined into one line.
+
+The voice in docs/film-ar.mp4 and docs/film-en.mp4 is synthetic. It was made with
+Supertonic 3 by Supertone, https://github.com/supertone-inc/supertonic.
