@@ -69,19 +69,19 @@ new MiniSearch({ fields: ['name'], ...miniSearchOptions })
 |---|--:|--:|--:|--:|--:|
 | [cmdk](https://www.npmjs.com/package/cmdk) | 217M | 5 | **74** | 127 | 7 |
 | [fuzzysort](https://www.npmjs.com/package/fuzzysort) | 99M | 34 | **69** | 69 | 3 |
-| [fuse.js](https://www.npmjs.com/package/fuse.js) | 87M | 26 | **72** | 79 | 17 |
+| [fuse.js](https://www.npmjs.com/package/fuse.js) | 87M | 26 | **72** | 79 | 18 |
 | [remove-accents](https://www.npmjs.com/package/remove-accents) | 71M | 28 |  | 94 | 3 |
 | [react-select](https://www.npmjs.com/package/react-select) | 50M | 27 | **74** | 97 | 0 |
 | [minisearch](https://www.npmjs.com/package/minisearch) | 31M | 1 | **72** | 138 | 0 |
 | [diacritics](https://www.npmjs.com/package/diacritics) | 20M | 28 |  | 93 | 0 |
 | [match-sorter](https://www.npmjs.com/package/match-sorter) | 20M | 29 | **69** | 88 | 3 |
-| [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 25 | **72** | 71 | 16 |
+| [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 25 | **72** | 71 | 17 |
 | [@stll/text-normalize](https://www.npmjs.com/package/@stll/text-normalize) | 18K | 31 |  | 61 | 5 |
 | [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 30 |  | 87 | 0 |
 | [@talkbar/search-text](https://www.npmjs.com/package/@talkbar/search-text) | 251 | 29 |  | 69 | 1 |
 | `Intl.Collator` |  | 35 |  | 63 | 3 |
 | `normalize("NFD")` |  | 22 |  | 98 | 4 |
-| `normalize("NFD") and \p{M}` |  | 21 |  | 90 | 17 |
+| `normalize("NFD") and \p{M}` |  | 21 |  | 90 | 18 |
 | **sameword** |  | 74 |  | 2 | 0 |
 <!-- /scoreboard -->
 
@@ -108,7 +108,7 @@ npx sameword check ./my-search.js
 
 ## هل لغتك صحيحة هنا؟
 
-كل لغة ملف صغير واحد، وقد راجع التركية [شخص يقرؤها ويكتبها](https://github.com/n3k4a-Edu/sameword/pull/22). أما اللغات الـ74 الباقية فما زالت تحتاج إلى مراجعة، وهذه أنفع مساهمة يمكنك تقديمها. اختر لغتك من [الطلبات المفتوحة](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)، ففي كل طلب الأمثلة التي تحتاج إلى مراجعة. والتفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md)، ولا تحتاج إلى تثبيت أي شيء.
+كل لغة ملف صغير واحد، وقد راجع [التركية](https://github.com/n3k4a-Edu/sameword/pull/22) و[البنغالية](https://github.com/n3k4a-Edu/sameword/pull/38) من يقرؤهما ويكتبهما. أما اللغات الـ73 الباقية فما زالت تحتاج إلى مراجعة، وهذه أنفع مساهمة يمكنك تقديمها. اختر لغتك من [الطلبات المفتوحة](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)، ففي كل طلب الأمثلة التي تحتاج إلى مراجعة. والتفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md)، ولا تحتاج إلى تثبيت أي شيء.
 
 ## الرخصة
 

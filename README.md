@@ -74,19 +74,19 @@ How many languages each library gets completely right, on its own and with samew
 |---|--:|--:|--:|--:|--:|
 | [cmdk](https://www.npmjs.com/package/cmdk) | 217M | 5 | **74** | 127 | 7 |
 | [fuzzysort](https://www.npmjs.com/package/fuzzysort) | 99M | 34 | **69** | 69 | 3 |
-| [fuse.js](https://www.npmjs.com/package/fuse.js) | 87M | 26 | **72** | 79 | 17 |
+| [fuse.js](https://www.npmjs.com/package/fuse.js) | 87M | 26 | **72** | 79 | 18 |
 | [remove-accents](https://www.npmjs.com/package/remove-accents) | 71M | 28 |  | 94 | 3 |
 | [react-select](https://www.npmjs.com/package/react-select) | 50M | 27 | **74** | 97 | 0 |
 | [minisearch](https://www.npmjs.com/package/minisearch) | 31M | 1 | **72** | 138 | 0 |
 | [diacritics](https://www.npmjs.com/package/diacritics) | 20M | 28 |  | 93 | 0 |
 | [match-sorter](https://www.npmjs.com/package/match-sorter) | 20M | 29 | **69** | 88 | 3 |
-| [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 25 | **72** | 71 | 16 |
+| [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 25 | **72** | 71 | 17 |
 | [@stll/text-normalize](https://www.npmjs.com/package/@stll/text-normalize) | 18K | 31 |  | 61 | 5 |
 | [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 30 |  | 87 | 0 |
 | [@talkbar/search-text](https://www.npmjs.com/package/@talkbar/search-text) | 251 | 29 |  | 69 | 1 |
 | `Intl.Collator` |  | 35 |  | 63 | 3 |
 | `normalize("NFD")` |  | 22 |  | 98 | 4 |
-| `normalize("NFD") and \p{M}` |  | 21 |  | 90 | 17 |
+| `normalize("NFD") and \p{M}` |  | 21 |  | 90 | 18 |
 | **sameword** |  | 74 |  | 2 | 0 |
 <!-- /scoreboard -->
 
@@ -126,7 +126,7 @@ The examples are plain JSON in [languages/](languages), so you can use them from
 
 ## Is your language right?
 
-Each language is one small file. Turkish has been checked by [someone who reads it](https://github.com/n3k4a-Edu/sameword/pull/22). The other 74 still need that, and it is the most useful thing you can do here. Pick your language from the [open issues](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one lists the examples to check. [CONTRIBUTING.md](CONTRIBUTING.md) has the details. It takes a few minutes and no setup.
+Each language is one small file. People who read them have checked [Turkish](https://github.com/n3k4a-Edu/sameword/pull/22) and [Bengali](https://github.com/n3k4a-Edu/sameword/pull/38). The other 73 still need that, and it is the most useful thing you can do here. Pick your language from the [open issues](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one lists the examples to check. [CONTRIBUTING.md](CONTRIBUTING.md) has the details. It takes a few minutes and no setup.
 
 ## What it does not do
 
