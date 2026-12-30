@@ -1,12 +1,13 @@
 {
   "language": "Thai",
   "native": "ไทย",
-  "reviewedBy": [],
+  "reviewedBy": ["Thakonkert"],
   "same": [
-    { "typed": "นํ้า", "stored": "น้ำ", "why": "am typed as two characters" },
+    { "typed": "นํ้า", "stored": "น้ำ", "why": "sara am represented by separate nikhahit and sara aa (not the usual Thai typing order)" },
     { "typed": "123", "stored": "๑๒๓", "why": "Thai digits" }
   ],
   "different": [
-    { "typed": "กิน", "stored": "กัน", "why": "eat, each other" }
+    { "typed": "กิน", "stored": "กัน", "why": "eat, each other" },
+    { "typed": "รับ", "stored": "ลับ", "why": "receive, secret; initial ro rua and lo ling must remain distinct" }
   ]
 }
