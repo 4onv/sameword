@@ -84,6 +84,10 @@ test('words that only touch are not joined', () => {
   assert.deepEqual(filter(['no table here', 'a notable event', 'notable'], 'notable'), ['notable', 'a notable event', 'no table here'])
 })
 
+test('Thai and Lao tone marks are found in either order', () => {
+  assert.equal(marked('ดื่มน้ำเย็น', 'นำ้'), 'ดื่ม[น้ำ]เย็น'); assert.ok(same('น้ำ', 'นำ้')); assert.ok(same('ນ້ຳ', 'ນຳ້')); assert.ok(!same('น้ำ', 'นำ'))
+})
+
 test('a rule holds for a letter with a vowel or a stress mark on it', () => {
   assert.ok(same('مسئول', 'مَسْؤُول')); assert.ok(same('رييس', 'رَئِيس')); assert.ok(!same('мои', 'мо\u0438\u0306\u0301'))
   assert.equal(fold('مسئول'), fold('مسؤول'), 'one key, so that a database and other libraries find it too')
