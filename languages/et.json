@@ -3,9 +3,11 @@
   "native": "Eesti",
   "reviewedBy": [],
   "same": [
-    { "typed": "sober", "stored": "sõber", "why": "an English keyboard has no õ" }
+    { "typed": "sober", "stored": "sõber", "why": "an English keyboard has no õ" },
+    { "typed": "turgi", "stored": "Türgi", "why": "an English keyboard has no ü" }
   ],
   "different": [
-    { "typed": "kass", "stored": "koer", "why": "cat, dog" }
+    { "typed": "kass", "stored": "koer", "why": "cat, dog" },
+    { "typed": "Austria", "stored": "Austraalia", "why": "Austria, Australia" }
   ]
 }

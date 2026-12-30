@@ -4,7 +4,10 @@
   "reviewedBy": [],
   "letters": { "ɔ": "o", "ɛ": "e" },
   "same": [
-    { "typed": "odo", "stored": "ɔdɔ", "why": "open vowels are typed as o and e" }
+    { "typed": "odo", "stored": "ɔdɔ", "why": "open vowels are typed as o and e" },
+    { "typed": "opepon", "stored": "Ɔpɛpɔn", "why": "January, on an English keyboard" }
   ],
-  "different": []
+  "different": [
+    { "typed": "Ɔstria", "stored": "Ɔstrelia", "why": "Austria, Australia" }
+  ]
 }

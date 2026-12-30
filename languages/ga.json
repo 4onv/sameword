@@ -3,7 +3,11 @@
   "native": "Gaeilge",
   "reviewedBy": [],
   "same": [
-    { "typed": "sean", "stored": "Seán", "why": "the fada is left out" }
+    { "typed": "sean", "stored": "Seán", "why": "the fada is left out" },
+    { "typed": "eire", "stored": "Éire", "why": "the fada is left out" },
+    { "typed": "de mairt", "stored": "Dé Máirt", "why": "the fada is left out in both words" }
   ],
-  "different": []
+  "different": [
+    { "typed": "an Iaráin", "stored": "an Iaráic", "why": "Iran, Iraq" }
+  ]
 }

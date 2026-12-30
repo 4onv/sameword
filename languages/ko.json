@@ -5,7 +5,8 @@
   "same": [
     { "typed": "서울", "stored": "\u1109\u1165\u110b\u116e\u11af", "why": "file names from a Mac are decomposed" },
     { "typed": "ㅅㅇ", "stored": "서울", "why": "people search by first consonants" },
-    { "typed": "서우", "stored": "서울", "why": "the last syllable is still being typed" }
+    { "typed": "서우", "stored": "서울", "why": "the last syllable is still being typed" },
+    { "typed": "할수있다", "stored": "할 수 있다", "why": "spaces are often left out" }
   ],
   "different": [
     { "typed": "산", "stored": "상", "why": "mountain, prize" },

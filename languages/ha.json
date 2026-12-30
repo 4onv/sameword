@@ -5,7 +5,10 @@
   "letters": { "ƙ": "k", "ɗ": "d", "ɓ": "b", "ƴ": "y" },
   "same": [
     { "typed": "kasa", "stored": "ƙasa", "why": "hooked letters have no Unicode decomposition" },
-    { "typed": "barna", "stored": "ɓarna", "why": "hooked letters have no Unicode decomposition" }
+    { "typed": "barna", "stored": "ɓarna", "why": "hooked letters have no Unicode decomposition" },
+    { "typed": "jumma'a", "stored": "Jummaʼa", "why": "an apostrophe is typed for the glottal stop" }
   ],
-  "different": []
+  "different": [
+    { "typed": "Nijar", "stored": "Nijeriya", "why": "Niger, Nigeria" }
+  ]
 }

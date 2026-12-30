@@ -3,7 +3,10 @@
   "native": "Kurdî",
   "reviewedBy": [],
   "same": [
-    { "typed": "kurdi", "stored": "Kurdî", "why": "accent left out" }
+    { "typed": "kurdi", "stored": "Kurdî", "why": "accent left out" },
+    { "typed": "cin", "stored": "Çîn", "why": "cedilla and circumflex left out" }
   ],
-  "different": []
+  "different": [
+    { "typed": "yekşem", "stored": "duşem", "why": "Sunday, Monday" }
+  ]
 }

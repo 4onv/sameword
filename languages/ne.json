@@ -3,7 +3,8 @@
   "native": "नेपाली",
   "reviewedBy": [],
   "same": [
-    { "typed": "अंग्रेजी", "stored": "अङ्ग्रेजी", "why": "both spellings are in use" }
+    { "typed": "अंग्रेजी", "stored": "अङ्ग्रेजी", "why": "both spellings are in use" },
+    { "typed": "2026", "stored": "२०२६", "why": "Nepali digits" }
   ],
   "different": [
     { "typed": "दिन", "stored": "दान", "why": "day, donation" }

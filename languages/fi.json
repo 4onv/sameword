@@ -3,7 +3,8 @@
   "native": "Suomi",
   "reviewedBy": [],
   "same": [
-    { "typed": "aiti", "stored": "äiti", "why": "an English keyboard has no ä" }
+    { "typed": "aiti", "stored": "äiti", "why": "an English keyboard has no ä" },
+    { "typed": "venaja", "stored": "Venäjä", "why": "an English keyboard has no ä" }
   ],
   "different": [
     { "typed": "tuli", "stored": "tuuli", "why": "fire, wind" }

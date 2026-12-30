@@ -4,7 +4,10 @@
   "reviewedBy": [],
   "same": [
     { "typed": "hawaii", "stored": "Hawaiʻi", "why": "the ʻokina is left out" },
-    { "typed": "hawai'i", "stored": "Hawaiʻi", "why": "an apostrophe is typed for the ʻokina" }
+    { "typed": "hawai'i", "stored": "Hawaiʻi", "why": "an apostrophe is typed for the ʻokina" },
+    { "typed": "olelo hawaii", "stored": "ʻŌlelo Hawaiʻi", "why": "both the ʻokina and the macron are left out" }
   ],
-  "different": []
+  "different": [
+    { "typed": "Poʻakahi", "stored": "Poʻakolu", "why": "Monday, Wednesday" }
+  ]
 }

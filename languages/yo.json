@@ -3,7 +3,8 @@
   "native": "Yorùbá",
   "reviewedBy": [],
   "same": [
-    { "typed": "ojo", "stored": "Ọjọ́", "why": "dots and tones are left out" }
+    { "typed": "ojo", "stored": "Ọjọ́", "why": "dots and tones are left out" },
+    { "typed": "ojobo", "stored": "Ọjọ́bọ", "why": "dots and tones are left out" }
   ],
   "different": [
     { "typed": "ile", "stored": "ilu", "why": "house, town" }

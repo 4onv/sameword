@@ -3,9 +3,11 @@
   "native": "Slovenščina",
   "reviewedBy": [],
   "same": [
-    { "typed": "cebela", "stored": "čebela", "why": "accent left out" }
+    { "typed": "cebela", "stored": "čebela", "why": "accent left out" },
+    { "typed": "svica", "stored": "Švica", "why": "accent left out" }
   ],
   "different": [
-    { "typed": "mačka", "stored": "muca", "why": "two words for cat" }
+    { "typed": "mačka", "stored": "muca", "why": "two words for cat" },
+    { "typed": "Avstrija", "stored": "Avstralija", "why": "Austria, Australia" }
   ]
 }

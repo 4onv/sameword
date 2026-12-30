@@ -5,5 +5,7 @@
   "same": [
     { "typed": "ශ්රී", "stored": "\u0dc1\u0dca\u200d\u0dbb\u0dd3", "why": "an invisible joiner is left out" }
   ],
-  "different": []
+  "different": [
+    { "typed": "ඉරානය", "stored": "ඉරාකය", "why": "Iran, Iraq" }
+  ]
 }

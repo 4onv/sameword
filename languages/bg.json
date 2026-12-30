@@ -3,7 +3,8 @@
   "native": "Български",
   "reviewedBy": [],
   "same": [
-    { "typed": "замък", "stored": "за́мък", "why": "a stress mark in a dictionary" }
+    { "typed": "замък", "stored": "за́мък", "why": "a stress mark in a dictionary" },
+    { "typed": "на и", "stored": "на ѝ", "why": "ѝ (to her) is often typed without its accent" }
   ],
   "different": [
     { "typed": "мои", "stored": "мой", "why": "my (plural), my" }

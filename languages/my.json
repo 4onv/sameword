@@ -2,8 +2,12 @@
   "language": "Burmese",
   "native": "မြန်မာ",
   "reviewedBy": [],
+  "letters": {"ဩ": "သြ"},
   "same": [
-    { "typed": "123", "stored": "၁၂၃", "why": "Burmese digits" }
+    { "typed": "123", "stored": "၁၂၃", "why": "Burmese digits" },
+    { "typed": "သြဂုတ်", "stored": "ဩဂုတ်", "why": "one letter, or two that look the same" }
   ],
-  "different": []
+  "different": [
+    { "typed": "အီရန်", "stored": "အီရတ်", "why": "Iran, Iraq" }
+  ]
 }

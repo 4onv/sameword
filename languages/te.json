@@ -3,7 +3,8 @@
   "native": "తెలుగు",
   "reviewedBy": [],
   "same": [
-    { "typed": "123", "stored": "౧౨౩", "why": "Telugu digits" }
+    { "typed": "123", "stored": "౧౨౩", "why": "Telugu digits" },
+    { "typed": "ఫ్రాన్స్", "stored": "ఫ్రాన్స్\u200c", "why": "an invisible non-joiner is left out" }
   ],
   "different": [
     { "typed": "పాలు", "stored": "పులి", "why": "milk, tiger" }

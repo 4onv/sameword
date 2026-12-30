@@ -4,7 +4,10 @@
   "reviewedBy": [],
   "letters": { "ە": "ه" },
   "same": [
-    { "typed": "کوردستان", "stored": "كوردستان", "why": "keheh and Arabic kaf look the same" }
+    { "typed": "کوردستان", "stored": "كوردستان", "why": "keheh and Arabic kaf look the same" },
+    { "typed": "هەینی", "stored": "ھەینی", "why": "two code points are in use for h" }
   ],
-  "different": []
+  "different": [
+    { "typed": "عێراق", "stored": "ئێران", "why": "Iraq, Iran" }
+  ]
 }

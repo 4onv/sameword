@@ -6,5 +6,7 @@
     { "typed": "ນ້ໍາ", "stored": "ນ້ຳ", "why": "am typed as two characters" },
     { "typed": "123", "stored": "໑໒໓", "why": "Lao digits" }
   ],
-  "different": []
+  "different": [
+    { "typed": "ອີຣານ", "stored": "ອີຣັກ", "why": "Iran, Iraq" }
+  ]
 }
