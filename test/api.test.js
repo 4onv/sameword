@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { find, includes, same, parts, rank, filter, fold } from '../src/index.js'
+import { find, includes, same, parts, rank, score, filter, fold, folds } from '../src/index.js'
 import { check, languages } from '../src/check.js'
 
 const marked = (text, typed) => parts(text, typed).map((p) => (p.match ? `[${p.text}]` : p.text)).join('')
@@ -70,8 +70,58 @@ test('check reports missed and confused words', async () => {
   assert.equal((await check(async (t, q) => includes(t, q), { only: ['ar', 'tr'] })).passed, 2)
 })
 
+test('a name is found however it is spaced', () => {
+  assert.equal(marked('السيد عبد الرحمن علي', 'عبدالرحمن'), 'السيد [عبد الرحمن] علي')
+  assert.equal(marked('عَبْدُ الرَّحْمٰن', 'عبدالرحمن'), '[عَبْدُ الرَّحْمٰن]')
+  assert.equal(marked('Bay, Đà Nẵng', 'danang'), 'Bay, [Đà Nẵng]')
+  assert.equal(marked('Baden-Württemberg', 'baden wurttemberg'), '[Baden-Württemberg]')
+  for (const [a, b] of [['أبو بكر', 'أبوبكر'], ['عبدالله', 'عبد الله'], ['Wi-Fi', 'wifi'], ['New York', 'newyork']]) { assert.equal(rank(a, b), 4, `${b} and ${a}`); assert.equal(rank(b, a), 4, `${a} and ${b}`) }
+  for (let i = 1; i <= 9; i++) assert.ok(includes('عبد الرحمن', 'عبدالرحمن'.slice(0, i)), 'it stays in the list while it is typed')
+})
+
+test('words that only touch are not joined', () => {
+  for (const [text, typed] of [['an apple', 'ana'], ['magic atlas', 'cat'], ['I am Sam', 'iam'], ['cat apple', 'cata'], ['amanda', 'a man']]) assert.ok(!includes(text, typed), `${typed} in ${text}`)
+  assert.deepEqual(filter(['no table here', 'a notable event', 'notable'], 'notable'), ['notable', 'a notable event', 'no table here'])
+})
+
+test('a rule holds for a letter with a vowel or a stress mark on it', () => {
+  assert.ok(same('مسئول', 'مَسْؤُول')); assert.ok(same('رييس', 'رَئِيس')); assert.ok(!same('мои', 'мо\u0438\u0306\u0301'))
+  assert.equal(fold('مسئول'), fold('مسؤول'), 'one key, so that a database and other libraries find it too')
+})
+
+test('two alphabets meet, but one alphabet keeps its letters apart', () => {
+  assert.ok(same('Жути', 'žuti')); assert.ok(includes('Жути', 'zuti')); assert.ok(same('Đorđe', 'Ђорђе'))
+  for (const [a, b] of [['роза', 'рожа'], ['сок', 'шок'], ['зал', 'жал'], ['час', 'цас']]) { assert.ok(!same(a, b), `${a} ${b}`); assert.ok(!includes(a, b), `${a} ${b}`) }
+})
+
+test('a Korean syllable in pieces is found by its first consonants', () => {
+  assert.equal(marked('부산 서울'.normalize('NFD'), 'ㅅㅇ').normalize('NFC'), '부산 [서울]')
+})
+
+test('the spelling that was typed comes first', () => {
+  assert.deepEqual(filter(['far', 'får'], 'får'), ['får', 'far']); assert.deepEqual(filter(['far', 'får'], 'far'), ['far', 'får'])
+  assert.deepEqual([score('Zoë', 'zoë'), score('Zoë', 'zoe'), score('Zoë', 'ana')], [4.5, 4, 0])
+})
+
+test('invisible characters alone find nothing and do not hang', () => {
+  for (const c of ['\u200c', '\u200d', '\u200f', '\u0301', '\u0640', '"', '-', ' ', '\ufeff']) for (const text of ['', 'abc', 'می\u200cخواهم', c]) assert.ok(Array.isArray(find(text, c)))
+  assert.deepEqual(find('abc', '\u200c'), [])
+})
+
+test('folds gives one form for each way a text is written', () => {
+  assert.deepEqual(folds('Müller'), ['muller', 'mueller']); assert.deepEqual(folds('Нови'), ['нови', 'novi']); assert.deepEqual(folds('abc'), ['abc'])
+})
+
+test('time grows with the length of the text, whatever it holds', () => {
+  for (const bit of ['a', 'é', 'א"', "'", '\u0301', '\u1100', 'न्', 'کھ', 'a ', '-', 'ß']) {
+    const time = (n) => { const text = bit.repeat(n); const start = performance.now(); find(text, 'xyz'); find(text, bit.repeat(50) + 'x'); return performance.now() - start }
+    time(2000); const small = time(20000), large = time(160000)
+    assert.ok(large < 60 * small + 200, `"${bit}": ${small.toFixed()} ms for 20,000 and ${large.toFixed()} ms for 160,000`)
+  }
+})
+
 test('a long list is searched quickly', () => {
-  const list = Array.from({ length: 10000 }, (_, i) => `أحمد محمود رقم ${i}`)
+  const list = Array.from({ length: 50000 }, (_, i) => `أحمد محمود رقم ${i}`)
   filter(list, 'احمد 99'); const start = performance.now(); filter(list, 'احمد 999')
-  assert.ok(performance.now() - start < 500)
+  assert.ok(performance.now() - start < 1000)
 })

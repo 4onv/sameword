@@ -3,7 +3,8 @@
   "native": "ગુજરાતી",
   "reviewedBy": [],
   "same": [
-    { "typed": "123", "stored": "૧૨૩", "why": "Gujarati digits" }
+    { "typed": "123", "stored": "૧૨૩", "why": "Gujarati digits" },
+    { "typed": "હિંદી", "stored": "હિન્દી", "why": "both spellings are in use" }
   ],
   "different": [
     { "typed": "દિન", "stored": "દાન", "why": "day, donation" }

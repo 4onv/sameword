@@ -1,14 +1,17 @@
 <p align="center"><a href="https://n3k4a-edu.github.io/sameword/"><img src="docs/banner.png" alt="A keyboard with one key for each of 75 languages. Typing the Arabic word without its hamza finds the word with it." width="100%"></a></p>
 
-<p align="center"><b>Search that finds the word, however people type it.</b><br>75 languages, no dependencies, about 2.7 KB.</p>
+<p align="center"><b>Search that finds the word, however people type it.</b><br>75 languages, no dependencies, 3.6 KB gzipped.</p>
 
-<p align="center"><a href="https://n3k4a-edu.github.io/sameword/">Try it</a> · <a href="#add-it-to-the-search-you-have">Add it to your search</a> · <a href="#test-your-own-search">Test your search</a> · <a href="CONTRIBUTING.md">Check your language</a> · <a href="README.ar.md">العربية</a></p>
+<p align="center"><a href="https://www.npmjs.com/package/sameword"><img src="https://img.shields.io/npm/v/sameword?label=npm&color=17160f" alt="npm version"></a> <a href="https://github.com/n3k4a-Edu/sameword/actions/workflows/ci.yml"><img src="https://github.com/n3k4a-Edu/sameword/actions/workflows/ci.yml/badge.svg" alt="Tests"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-17160f" alt="MIT license"></a></p>
+
+<p align="center"><a href="https://n3k4a-edu.github.io/sameword/">Try it</a> · <a href="#use-it">Use it</a> · <a href="#add-it-to-the-search-you-have">Add it to your search</a> · <a href="#test-your-own-search">Test your search</a> · <a href="CONTRIBUTING.md">Check your language</a> · <a href="README.ar.md">العربية</a></p>
 
 People leave out accents, swap look-alike letters and type on the wrong keyboard. Most search boxes then say there is nothing to find.
 
 | Someone types | They mean | Why ordinary search misses it |
 |---|---|---|
 | احمد | أحمد | the hamza is usually not typed |
+| عبدالرحمن | عبد الرحمن | names are written joined or with a space |
 | lodz | Łódź | `ł` has no Unicode decomposition, so stripping marks does not help |
 | mueller | Müller | `ü` is typed `ue` |
 | हिंदी | हिन्दी | both spellings are correct |
@@ -37,7 +40,23 @@ same('Straße', 'STRASSE')               // true
 fold('Łódź')                            // 'lodz', a key to store and search in a database
 ```
 
-Simplified and traditional Chinese find each other once you add their table, which is about 14 KB:
+| Function | What it gives |
+|---|---|
+| `includes(text, typed)` | whether the typed word is in the text |
+| `filter(items, typed, getText?)` | the items that contain every typed word, best first |
+| `parts(text, typed)` | the text cut into pieces, each with `match: true` or `false`, for highlighting |
+| `find(text, typed)` | the positions of every match in the original text |
+| `rank(text, typed)` | 4 the whole text, 3 its start, 2 the start of a word, 1 anywhere else, 0 not found |
+| `score(text, typed)` | `rank`, and a half more when the spelling is the one that was typed: "far" before "får" |
+| `same(a, b)` | whether two words are one word, typed differently |
+| `fold(text)`, `folds(text)` | the main form a text is compared by, and all of its forms |
+| `use(rules)` | adds letter rules, such as the Chinese table below |
+
+It runs in Node 20 and later and in browsers since 2020, with `import` or `require`, and has its own TypeScript types.
+
+If you store `fold()` in a database, compute the column again when you update sameword. The [changelog](CHANGELOG.md) says when keys have changed.
+
+Simplified and traditional Chinese find each other once you add their table, which is 16 KB gzipped:
 
 ```js
 import { use } from 'sameword'
@@ -53,6 +72,8 @@ import { cmdkFilter, reactSelectFilter } from 'sameword/adapters'
 <Command filter={cmdkFilter}>
 <Select filterOption={reactSelectFilter} />
 ```
+
+[Open the cmdk example](https://stackblitz.com/github/n3k4a-Edu/sameword/tree/main/examples/cmdk) in your browser, or read [its code](examples/cmdk/main.jsx).
 
 ```js
 import { fuseGetFn, miniSearchOptions, fold, folds } from 'sameword/adapters'
@@ -72,25 +93,35 @@ How many languages each library gets completely right, on its own and with samew
 <!-- scoreboard -->
 | | Downloads a month | Languages right | With sameword | Words not found | Words confused |
 |---|--:|--:|--:|--:|--:|
-| [cmdk](https://www.npmjs.com/package/cmdk) | 217M | 5 | **74** | 127 | 7 |
-| [fuzzysort](https://www.npmjs.com/package/fuzzysort) | 99M | 34 | **69** | 69 | 3 |
-| [fuse.js](https://www.npmjs.com/package/fuse.js) | 87M | 26 | **72** | 79 | 18 |
-| [remove-accents](https://www.npmjs.com/package/remove-accents) | 71M | 28 |  | 94 | 3 |
-| [react-select](https://www.npmjs.com/package/react-select) | 50M | 27 | **74** | 97 | 0 |
-| [minisearch](https://www.npmjs.com/package/minisearch) | 31M | 1 | **72** | 138 | 0 |
-| [diacritics](https://www.npmjs.com/package/diacritics) | 20M | 28 |  | 93 | 0 |
-| [match-sorter](https://www.npmjs.com/package/match-sorter) | 20M | 29 | **69** | 88 | 3 |
-| [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 25 | **72** | 71 | 17 |
-| [@stll/text-normalize](https://www.npmjs.com/package/@stll/text-normalize) | 18K | 31 |  | 61 | 5 |
-| [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 30 |  | 87 | 0 |
-| [@talkbar/search-text](https://www.npmjs.com/package/@talkbar/search-text) | 251 | 29 |  | 69 | 1 |
-| `Intl.Collator` |  | 35 |  | 63 | 3 |
-| `normalize("NFD")` |  | 22 |  | 98 | 4 |
-| `normalize("NFD") and \p{M}` |  | 21 |  | 90 | 18 |
+| [cmdk](https://www.npmjs.com/package/cmdk) | 217M | 2 | **74** | 162 | 16 |
+| [fuzzysort](https://www.npmjs.com/package/fuzzysort) | 99M | 32 | **69** | 82 | 3 |
+| [fuse.js](https://www.npmjs.com/package/fuse.js) | 87M | 25 | **70** | 98 | 18 |
+| [remove-accents](https://www.npmjs.com/package/remove-accents) | 71M | 26 |  | 115 | 3 |
+| [react-select](https://www.npmjs.com/package/react-select) | 50M | 24 | **74** | 117 | 0 |
+| [minisearch](https://www.npmjs.com/package/minisearch) | 31M | 1 | **71** | 176 | 0 |
+| [diacritics](https://www.npmjs.com/package/diacritics) | 20M | 25 |  | 113 | 0 |
+| [match-sorter](https://www.npmjs.com/package/match-sorter) | 20M | 27 | **67** | 109 | 3 |
+| [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 23 | **70** | 87 | 17 |
+| [@stll/text-normalize](https://www.npmjs.com/package/@stll/text-normalize) | 18K | 28 |  | 80 | 5 |
+| [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 27 |  | 108 | 0 |
+| [@talkbar/search-text](https://www.npmjs.com/package/@talkbar/search-text) | 251 | 28 |  | 86 | 1 |
+| `Intl.Collator` |  | 30 |  | 81 | 3 |
+| `normalize("NFD")` |  | 22 |  | 118 | 4 |
+| `normalize("NFD") and \p{M}` |  | 21 |  | 110 | 18 |
 | **sameword** |  | 74 |  | 2 | 0 |
 <!-- /scoreboard -->
 
 "Words confused" counts different words that were taken for each other. The examples were written for this project, so sameword passes nearly all of them by design. The one language it misses is Chinese, which needs the extra table.
+
+## How it is tested
+
+Passing your own examples proves little, so sameword is also run on words that other people collected. `npm run checks` does it, and [results.json](checks/results.json) has the counts for each language.
+
+- **74,174 names** of countries, languages, scripts, months and days from [Unicode CLDR](https://cldr.unicode.org), in all 75 languages. Every one is found when it is typed in capitals, in decomposed characters or without its accents. 93 of them share their folded form with another name, such as Estònia (Estonia) and estonià (Estonian) in Catalan.
+- **6.5 million words** from 39 spelling dictionaries. Every one is found in the same ways.
+- **879 Serbian names**, stored in Cyrillic and typed in Latin letters. Every one is found.
+- **The whole alphabet** of each language, from CLDR. [alphabets.json](test/alphabets.json) lists which letters count as one, so a rule for one language cannot quietly change another.
+- **Random mixtures** of all the languages, to check positions, highlighting and speed.
 
 ## Test your own search
 
@@ -126,13 +157,15 @@ The examples are plain JSON in [languages/](languages), so you can use them from
 
 ## Is your language right?
 
-Each language is one small file. People who read them have checked [Turkish](https://github.com/n3k4a-Edu/sameword/pull/22) and [Bengali](https://github.com/n3k4a-Edu/sameword/pull/38). The other 73 still need that, and it is the most useful thing you can do here. Pick your language from the [open issues](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one lists the examples to check. [CONTRIBUTING.md](CONTRIBUTING.md) has the details. It takes a few minutes and no setup.
+Each language is one small file. People who read them have checked [Turkish](https://github.com/n3k4a-Edu/sameword/pull/22) and [Bengali](https://github.com/n3k4a-Edu/sameword/pull/38). The other 73 still need that, and it is the most useful thing you can do here. Pick your language from the [open issues](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one lists the examples to check. [CONTRIBUTING.md](CONTRIBUTING.md) has the details. It takes a few minutes and no setup. Everyone who checked a language is named in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## What it does not do
 
 - It does not correct typos. Use it together with a fuzzy search library for that.
 - It does not know word forms: "run" does not find "ran".
-- It is generous with accents. Typing "año" also finds "ano".
+- It is generous with accents. Typing "año" also finds "ano", after the exact spelling. In Vietnamese, where tone marks carry much of the meaning, this brings many words together.
+- It is generous with spaces too. When nothing else fits, "notable" finds "no table".
+- It does not guess the language, so every rule holds for all of them. "ü" is also "ue" in Turkish names.
 
 ## License
 

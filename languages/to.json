@@ -3,7 +3,10 @@
   "native": "Lea faka-Tonga",
   "reviewedBy": [],
   "same": [
-    { "typed": "tuipulotu", "stored": "Tuʻipulotu", "why": "the glottal stop is left out" }
+    { "typed": "tuipulotu", "stored": "Tuʻipulotu", "why": "the glottal stop is left out" },
+    { "typed": "tusite", "stored": "Tūsite", "why": "the macron is left out" }
   ],
-  "different": []
+  "different": [
+    { "typed": "ʻIlaani", "stored": "ʻIlaaki", "why": "Iran, Iraq" }
+  ]
 }

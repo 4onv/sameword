@@ -3,7 +3,8 @@
   "native": "Svenska",
   "reviewedBy": [],
   "same": [
-    { "typed": "malmo", "stored": "Malmö", "why": "an English keyboard has no ö" }
+    { "typed": "malmo", "stored": "Malmö", "why": "an English keyboard has no ö" },
+    { "typed": "osterrike", "stored": "Österrike", "why": "an English keyboard has no ö" }
   ],
   "different": [
     { "typed": "hund", "stored": "hand", "why": "dog, hand" }

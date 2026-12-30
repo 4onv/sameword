@@ -1,9 +1,11 @@
 // sameword: find a word however people type it.
 // The letter rules live in languages/*.json. This file only knows how to apply them.
-import { LETTERS, ALSO, KEEP } from './letters.js'
+// Every text is folded into the letters it is compared by, and each folded letter remembers where it came from.
+import { LETTERS, ALSO, LATIN, KEEP } from './letters.js'
 
 const letters = new Map(Object.entries(LETTERS))
 const also = new Map(Object.entries(ALSO))
+const latin = new Map(Object.entries(LATIN))
 const keep = new Set(KEEP)
 
 // One unit of writing: a base character with everything attached to it.
@@ -15,11 +17,21 @@ const DASH = /[\u05be\u2010-\u2015\u2212]/
 const DIGIT = /\p{Nd}/u
 const KANA = /^[\u3041-\u30ff]+$/
 const HANGUL = /^[\uac00-\ud7a3]$/
+const HEBREW = /^[\u05d0-\u05ea]/
 const INITIALS_ONLY = /^[\u3131-\u314e]+$/
 const PLAIN = /^[\x00-\x26\x28-\x5f\x61-\x7f]*$/ // ASCII without apostrophes
-// In Devanagari a nasal before a consonant of its own row is also written as a dot.
-const NASAL = { 'ङ्': /^[क-ङ]/, 'ञ्': /^[च-ञ]/, 'ण्': /^[ट-ण]/, 'न्': /^[त-न]/, 'म्': /^[प-म]/ }
+// In Hindi, Marathi, Nepali and Gujarati a nasal before a consonant of its own row is also written as a dot.
+const NASAL = {
+  'ङ्': /^[क-ङ]/, 'ञ्': /^[च-ञ]/, 'ण्': /^[ट-ण]/, 'न्': /^[त-न]/, 'म्': /^[प-म]/,
+  'ઙ્': /^[ક-ઙ]/, 'ઞ્': /^[ચ-ઞ]/, 'ણ્': /^[ટ-ણ]/, 'ન્': /^[ત-ન]/, 'મ્': /^[પ-મ]/,
+}
+// In Urdu this letter after one of these consonants is part of their sound: کھا (eat) is not کہا (said).
+// Elsewhere it is one more way to write h, in Urdu and in Kurdish.
+const BREATH = 'ھ', TAKES_BREATH = /^[بپتٹجچدڈڑکكگ]/
 const INITIALS = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
+
+// The ways to fold: by the letters alone, with their second spellings, and with other alphabets in Latin letters too.
+const LETTER = 0, SECOND = 1, IN_LATIN = 2
 
 function digit(c) {
   let n = c.codePointAt(0), value = 0
@@ -27,138 +39,244 @@ function digit(c) {
   return String(value)
 }
 
-/** Fold one unit into the letters it is compared by. */
-function foldUnit(unit, next, second) {
-  const low = unit.toLowerCase().normalize('NFC')
-  if (second && also.has(low)) return also.get(low)
-  if (keep.has(low)) return low
+/** One unit, folded in one way. */
+function foldUnit(unit, way) {
+  // A rule for a letter also holds when a vowel or a stress mark is written on it.
+  const [low, ...marks] = unit.toLowerCase().normalize('NFC')
+  if (marks.every((c) => DROP.test(c))) {
+    if (way === IN_LATIN && latin.has(low)) return latin.get(low)
+    if (way && also.has(low)) return also.get(low)
+    if (keep.has(low)) return low
+    if (letters.has(low)) return letters.get(low)
+  }
   if (unit === '\u200c') return ' '
   const wide = unit.toLowerCase().normalize('NFKC')
   if (KANA.test(wide)) return [...wide].map((c) => (c >= '\u30a1' && c <= '\u30f6' ? String.fromCharCode(c.charCodeAt(0) - 0x60) : c)).join('')
   if (HANGUL.test(wide)) return wide
-  if (next && NASAL[unit]?.test(next)) return 'ं'
   let out = ''
   for (let c of unit.toLowerCase().normalize('NFKD').toLowerCase()) {
     if (DROP.test(c) || APOSTROPHE.test(c)) continue
     if (DASH.test(c)) c = '-'
     else if (c > '\x7f' && DIGIT.test(c)) c = digit(c)
     c = letters.get(c) ?? c
-    out += (second && also.get(c)) || c
+    out += (way === IN_LATIN && latin.get(c)) || (way && also.get(c)) || c
   }
   return out
 }
 
-/** The folded text, with the place in the original that every folded character came from. */
-function build(text, second) {
-  if (PLAIN.test(text)) return { key: text.toLowerCase(), from: null, to: null }
-  const units = text.replace(/([\u0e4d\u0ecd])([\u0e48-\u0e4b\u0ec8-\u0ecb])/g, '$2$1').match(UNIT) ?? []
-  const from = [], to = []
+// The same few hundred units make up most text, so each one is folded once.
+const units = new Map()
+function foldAll(unit) {
+  let all = units.get(unit)
+  if (all) return all
+  all = [LETTER, SECOND, IN_LATIN].map((way) => foldUnit(unit, way))
+  if (units.size >= 50000) units.clear()
+  units.set(unit, all)
+  return all
+}
+
+/** The letters that depend on their neighbours, or undefined. */
+function inPlace(unit, before, next) {
+  if (unit === '"') return before && next && HEBREW.test(before) && HEBREW.test(next) ? '' : undefined // ארה"ב
+  if (unit[0] === BREATH) return before && TAKES_BREATH.test(before) ? BREATH : undefined
+  return next && NASAL[unit]?.test(next) ? (unit < '\u0980' ? 'ं' : 'ં') : undefined
+}
+
+/** A text folded in every way: three times { key, from }, or the same one again where nothing changes. */
+function build(text) {
+  if (PLAIN.test(text)) { const form = { key: text.toLowerCase(), from: null }; return [form, form, form] }
+  const list = text.replace(/([\u0e4d\u0ecd])([\u0e48-\u0e4b\u0ec8-\u0ecb])/g, '$2$1').match(UNIT) ?? []
+  const folded = [], differs = [true, false, false]
+  let even = true // every unit is one character and folds to one, so positions need no list
+  for (let i = 0; i < list.length; i++) {
+    const unit = list[i], special = inPlace(unit, list[i - 1], list[i + 1])
+    const all = special === undefined ? foldAll(unit) : [special, special, special]
+    if (all[1] !== all[0]) differs[SECOND] = true
+    if (all[2] !== all[1]) differs[IN_LATIN] = true
+    if (unit.length !== 1 || all[0].length !== 1) even = false
+    folded.push(all)
+  }
+  const forms = []
+  for (let way = 0; way < 3; way++) forms.push(differs[way] ? join(list, folded, way, even && way === LETTER) : forms[way - 1])
+  return forms
+}
+
+/** `from` holds the place in the text that every folded letter came from. Without it they are at the same places. */
+function join(list, folded, way, even) {
   let key = '', at = 0
-  units.forEach((unit, i) => {
-    const start = at; at += unit.length
-    // The double quote is a letter mark inside Hebrew abbreviations.
-    const folded = unit === '"' && /[\u05d0-\u05ea]$/.test(key) && /^[\u05d0-\u05ea]/.test(units[i + 1] ?? '') ? '' : foldUnit(unit, units[i + 1], second)
-    if (!folded) { if (to.length && start === to[to.length - 1]) to[to.length - 1] = at; return }
-    for (let k = 0; k < folded.length; k++) { from.push(start); to.push(at) }
-    key += folded
-  })
-  return { key, from, to }
+  if (even) { for (const all of folded) key += all[way]; return { key, from: null } }
+  const from = []
+  for (let i = 0; i < list.length; i++) {
+    const letters = folded[i][way]
+    for (let k = 0; k < letters.length; k++) from.push(at)
+    key += letters; at += list[i].length
+  }
+  return { key, from }
 }
 
-const LIMIT = 20000
-const caches = [new Map(), new Map()]
-function index(text, way) {
-  const cache = caches[way]
-  let entry = cache.get(text)
-  if (entry) return entry
-  entry = build(text, way === 1)
-  // Most text has no second spelling. Share one entry so that callers can skip the second pass.
-  if (way === 1) { const first = index(text, 0); if (first.key === entry.key) entry = first }
-  if (cache.size >= LIMIT) cache.clear()
-  cache.set(text, entry)
-  return entry
+// Texts are remembered, since a search box asks about the same ones at every key. The oldest go first.
+const ROOM = 4e7 // bytes, roughly
+const known = new Map()
+let used = 0
+const size = (text, forms) => 150 + text.length * (forms[0].from ? 10 : 2)
+function read(text) {
+  let forms = known.get(text)
+  if (forms) return forms
+  forms = build(text)
+  const need = size(text, forms)
+  if (need > ROOM / 2) return forms
+  known.set(text, forms); used += need
+  if (used > ROOM) for (const [old, was] of known) { known.delete(old); used -= size(old, was); if (used <= ROOM * 0.75) break }
+  return forms
 }
 
-function initials(text) {
-  let key = ''
-  for (const c of text) { const n = c.charCodeAt(0); key += HANGUL.test(c) ? INITIALS[Math.floor((n - 0xac00) / 588)] : c }
-  return { key, from: null, to: null }
+/** The text with every Korean syllable cut down to its first consonant. */
+function initials({ key, from }) {
+  const first = (c) => { const n = c.charCodeAt(0); return INITIALS[n < 0xac00 ? n - 0x1100 : Math.floor((n - 0xac00) / 588)] }
+  return { key: key.replace(/[\u1100-\u1112\uac00-\ud7a3]/g, first), from }
 }
 
-function locate({ key, from, to }, needle) {
+/** Folded letters `p` to `stop` as positions in the text. A match goes on to where the next letter starts, so it takes its last letter's marks with it. */
+function place(from, p, stop, end) {
+  if (!from) return [p, stop]
+  while (stop < from.length && from[stop] === from[stop - 1]) stop++
+  return [from[p], from[stop] ?? end]
+}
+const add = (hits, hit) => { if (!hits.length || hit[0] >= hits[hits.length - 1][1]) hits.push(hit) }
+
+function locate({ key, from }, needle, end) {
   const hits = [], size = needle.length, last = needle.charCodeAt(size - 1)
+  if (!size) return hits
   // A Korean syllable without a final consonant may still be in the middle of being typed.
   const open = last >= 0xac00 && last <= 0xd7a3 && (last - 0xac00) % 28 === 0
   const head = open ? needle.slice(0, -1) : needle
   for (let p = key.indexOf(head); p > -1 && p + size <= key.length; p = key.indexOf(head, p + 1)) {
     if (open) { const c = key.charCodeAt(p + size - 1); if (c < last || c > last + 27) continue }
-    const start = from ? from[p] : p, end = to ? to[p + size - 1] : p + size
-    if (!hits.length || start >= hits[hits.length - 1][1]) hits.push([start, end])
+    add(hits, place(from, p, p + size, end))
   }
   return hits
 }
 
+const LETTER_LIKE = /[\p{L}\p{M}\p{N}]/u
+const GAPS = /[ -]/g
+const long = (piece, least) => piece.normalize('NFD').length >= least // a Korean syllable is two letters or three
+const ARTICLE = 'ال' // after عبد people are still typing عبدالرحمن
+
+/**
+ * The places that fit once spaces and hyphens are left out on both sides: عبدالرحمن for عبد الرحمن, danang for Đà Nẵng.
+ * They begin where a word begins. A letter or two of the next word are too few, so that "ana" does not find "an apple".
+ */
+function locateJoined({ key, from }, typed, end) {
+  const needle = typed.replace(GAPS, ''), bare = key.replace(GAPS, ''), hits = []
+  let p = needle ? bare.indexOf(needle) : -1
+  if (p < 0 || (needle === typed && bare === key)) return hits
+  const at = []
+  for (let i = 0; i < key.length; i++) if (key[i] !== ' ' && key[i] !== '-') at.push(i)
+  for (; p > -1; p = bare.indexOf(needle, p + 1)) {
+    const first = at[p], stop = at[p + needle.length - 1] + 1
+    if (first && LETTER_LIKE.test(key[first - 1])) continue
+    const ends = stop === key.length || !LETTER_LIKE.test(key[stop])
+    const joins = [key.slice(first, stop), typed].every((side) => {
+      const pieces = side.split(' '), last = pieces[pieces.length - 1]
+      return pieces.length < 2 || pieces.slice(0, -1).every((x) => !x || long(x, 2)) && (long(last, ends ? 2 : 3) || ARTICLE.startsWith(last))
+    })
+    if (joins) add(hits, place(from, first, stop, end))
+  }
+  return hits
+}
+
+/** The pairs of forms to compare, simplest first. */
+function pairs(t, q) {
+  const out = [[t[LETTER], q[LETTER].key]]
+  if (t[SECOND] !== t[LETTER] || q[SECOND] !== q[LETTER]) out.push([t[SECOND], q[SECOND].key])
+  // Latin letters find another alphabet and the other way round, but only one side is changed:
+  // written in Latin letters, Russian роза (rose) and рожа (mug) would be one word.
+  if (t[IN_LATIN] !== t[SECOND]) out.push([t[IN_LATIN], q[SECOND].key])
+  if (q[IN_LATIN] !== q[SECOND]) out.push([t[SECOND], q[IN_LATIN].key])
+  return out
+}
+
+/** Where `typed` is in `text`, letter by letter. `typed` is trimmed and not empty. */
+function direct(text, typed) {
+  const t = read(text), q = read(typed), end = text.length
+  if (INITIALS_ONLY.test(typed)) { const hits = locate(initials(t[LETTER]), typed, end); if (hits.length) return hits }
+  if (!q[LETTER].key) { const p = text.indexOf(typed); return p < 0 ? [] : [[p, p + typed.length]] } // only marks were typed
+  for (const [form, key] of pairs(t, q)) { const hits = locate(form, key, end); if (hits.length) return hits }
+  return []
+}
+
+/** The same, however the words are spaced. Tried last. */
+function joined(text, typed) {
+  for (const [form, key] of pairs(read(text), read(typed))) { const hits = locateJoined(form, key, text.length); if (hits.length) return hits }
+  return []
+}
+
+function equal(a, b) {
+  const [x, y] = [read(a), read(b)]
+  return pairs(x, y).some(([form, key]) => form.key === key)
+}
+
+const string = (value) => String(value ?? '')
+const plain = (text) => text.normalize('NFC').toLowerCase()
+
 /** Every place `typed` occurs in `text`, as [start, end] positions in the original text. */
 export function find(text, typed) {
-  text = String(text ?? ''); typed = String(typed ?? '').trim()
+  text = string(text); typed = string(typed).trim()
   if (!typed) return []
-  if (INITIALS_ONLY.test(typed)) { const hits = locate(initials(text.normalize('NFC') === text ? text : ''), typed); if (hits.length) return hits }
-  const t = index(text, 0), q = index(typed, 0)
-  if (!q.key) { const p = text.indexOf(typed); return p < 0 ? [] : [[p, p + typed.length]] } // only marks were typed
-  const hits = locate(t, q.key)
-  if (hits.length) return hits
-  const t2 = index(text, 1), q2 = index(typed, 1)
-  return t2 === t && q2 === q ? [] : locate(t2, q2.key)
+  const hits = direct(text, typed)
+  return hits.length ? hits : joined(text, typed)
 }
 
 /** Whether `typed` occurs in `text`. */
 export const includes = (text, typed) => find(text, typed).length > 0
 
 /** Whether two words are the same word, typed differently. */
-export function same(a, b) {
-  a = String(a ?? '').trim(); b = String(b ?? '').trim()
-  return index(a, 0).key === index(b, 0).key || index(a, 1).key === index(b, 1).key
-}
+export const same = (a, b) => equal(string(a).trim(), string(b).trim())
 
 /** The text cut into matching and other parts, ready to be drawn. */
 export function parts(text, typed) {
-  text = String(text ?? '')
+  text = string(text)
   const out = []; let p = 0
   for (const [a, b] of find(text, typed)) { if (a > p) out.push({ text: text.slice(p, a), match: false }); out.push({ text: text.slice(a, b), match: true }); p = b }
   if (p < text.length) out.push({ text: text.slice(p), match: false })
   return out
 }
 
-/** How well `typed` fits: 4 the whole text, 3 its start, 2 the start of a word, 1 inside a word, 0 not at all. */
+/** How well `typed` fits: 4 the whole text, 3 its start, 2 the start of a word, 1 inside a word or its words apart, 0 not at all. */
 export function rank(text, typed) {
-  text = String(text ?? ''); const words = String(typed ?? '').trim().split(/\s+/u).filter(Boolean)
-  if (!words.length) return 1
-  if (same(text, typed)) return 4
-  const whole = find(text, typed)
-  if (whole.length) return whole[0][0] === 0 ? 3 : whole.some(([a]) => !/[\p{L}\p{M}\p{N}]/u.test(text[a - 1])) ? 2 : 1
-  return words.length > 1 && words.every((w) => includes(text, w)) ? 1 : 0
+  text = string(text).trim(); typed = string(typed).trim()
+  if (!typed) return 1
+  const hits = direct(text, typed)
+  if (hits.length) return equal(text, typed) ? 4 : hits[0][0] === 0 ? 3 : hits.some(([a]) => !LETTER_LIKE.test(text[a - 1])) ? 2 : 1
+  const spaced = joined(text, typed)
+  if (spaced.length) return spaced[0][1] - spaced[0][0] === text.length ? 4 : 2
+  const words = typed.split(/\s+/u)
+  return words.length > 1 && words.every((w) => direct(text, w).length) ? 1 : 0
+}
+
+/** `rank`, and a half more when the text has the very letters that were typed. Sort by it, highest first. */
+export function score(text, typed) {
+  const r = rank(text, typed)
+  if (!r) return 0
+  const low = plain(string(text))
+  return plain(string(typed)).split(/\s+/u).every((w) => low.includes(w)) ? r + 0.5 : r
 }
 
 /** The items that contain every typed word, best first. */
 export function filter(items, typed, text = (item) => item) {
-  if (!String(typed ?? '').trim()) return [...items]
-  return [...items].map((item) => [rank(text(item), typed), item]).filter(([r]) => r).sort((a, b) => b[0] - a[0]).map(([, item]) => item)
+  if (!string(typed).trim()) return [...items]
+  return [...items].map((item) => [score(text(item), typed), item]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).map(([, item]) => item)
 }
 
 /** The form words are compared by. Store it beside a text to search in a database. Never show it. */
-export const fold = (text) => index(String(text ?? ''), 0).key
+export const fold = (text) => read(string(text))[LETTER].key
 
-/** Every form a text can be compared by: `fold(text)`, and a second one when the text has a second spelling. */
-export function folds(text) {
-  text = String(text ?? '')
-  const a = index(text, 0), b = index(text, 1)
-  return a === b ? [a.key] : [a.key, b.key]
-}
+/** Every form a text can be compared by: `fold(text)`, and one more for each other way it is written. */
+export const folds = (text) => [...new Set(read(string(text)).map((form) => form.key))]
 
 /** Add letter rules, such as those of `sameword/chinese`. */
 export function use(rules) {
-  for (const [k, v] of Object.entries(rules.letters ?? {})) letters.set(k, v)
-  for (const [k, v] of Object.entries(rules.also ?? {})) also.set(k, v)
+  for (const [name, table] of [['letters', letters], ['also', also], ['latin', latin]]) for (const [k, v] of Object.entries(rules[name] ?? {})) table.set(k, v)
   for (const k of rules.keep ?? '') keep.add(k)
-  for (const c of caches) c.clear()
+  units.clear(); known.clear(); used = 0
 }

@@ -3,7 +3,10 @@
   "native": "Igbo",
   "reviewedBy": [],
   "same": [
-    { "typed": "ndi", "stored": "ndị", "why": "the dot below is left out" }
+    { "typed": "ndi", "stored": "ndị", "why": "the dot below is left out" },
+    { "typed": "naijiria", "stored": "Naịjịrịa", "why": "the dots below are left out" }
   ],
-  "different": []
+  "different": [
+    { "typed": "Sọndee", "stored": "Satọdee", "why": "Sunday, Saturday" }
+  ]
 }

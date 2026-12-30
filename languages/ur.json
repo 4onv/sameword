@@ -6,9 +6,11 @@
   "same": [
     { "typed": "پاکستان", "stored": "پاكستان", "why": "Urdu keheh and Arabic kaf look the same" },
     { "typed": "یہ", "stored": "يه", "why": "Urdu and Arabic code points for the same letters" },
-    { "typed": "2026", "stored": "۲۰۲۶", "why": "Urdu digits" }
+    { "typed": "2026", "stored": "۲۰۲۶", "why": "Urdu digits" },
+    { "typed": "تمہارا", "stored": "تمھارا", "why": "both spellings are in use" }
   ],
   "different": [
-    { "typed": "کل", "stored": "گل", "why": "tomorrow, flower" }
+    { "typed": "کل", "stored": "گل", "why": "tomorrow, flower" },
+    { "typed": "کہا", "stored": "کھا", "why": "said, eat" }
   ]
 }

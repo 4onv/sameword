@@ -3,9 +3,11 @@
   "native": "Latviešu",
   "reviewedBy": [],
   "same": [
-    { "typed": "riga", "stored": "Rīga", "why": "accent left out" }
+    { "typed": "riga", "stored": "Rīga", "why": "accent left out" },
+    { "typed": "vacija", "stored": "Vācija", "why": "the macron is left out" }
   ],
   "different": [
-    { "typed": "suns", "stored": "sens", "why": "dog, ancient" }
+    { "typed": "suns", "stored": "sens", "why": "dog, ancient" },
+    { "typed": "Austrija", "stored": "Austrālija", "why": "Austria, Australia" }
   ]
 }

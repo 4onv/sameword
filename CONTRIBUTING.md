@@ -34,9 +34,12 @@ You may write issues and pull requests in your own language.
 | `different` | Two different words that a careless search takes for one. `why` gives their meanings in English. |
 | `letters` | Letters that are compared as another letter: `"ł": "l"`. Marks that Unicode can split off, such as é, need no rule. |
 | `also` | A second way to write a letter: `"ü": "ue"`. Both ways are found. |
+| `latin` | The Latin letters that stand for a letter of another alphabet: `"ж": "z"` in Serbian. Used only between the two alphabets, never inside one. |
 | `keep` | Letters that have a mark but are letters of their own, such as й in Russian. |
 
-`letters`, `also` and `keep` apply to every language at once, since a search box does not know which language a name is in. If your rule breaks another language, the tests say which one.
+The rules apply to every language at once, since a search box does not know which language a name is in. If your rule breaks another language, the tests say which one.
+
+The tests also know the alphabet of every language. When a new rule makes two letters count as one, a test fails and names them. If that is what you want, add the pair to `"together"` for your language in [`test/alphabets.json`](test/alphabets.json). You can do it in the browser too.
 
 Good examples:
 
@@ -58,7 +61,15 @@ npm test
 npm run types
 ```
 
-There is nothing to install. `src/index.js` applies the rules, `src/check.js` scores a search, and `src/adapters.js` connects other libraries.
+There is nothing to install. `src/index.js` applies the rules, `src/check.js` scores a search, and `src/adapters.js` connects other libraries. The files `src/letters.js`, `src/languages.js` and everything in `docs/lib/` are made by the build.
+
+`npm run checks` downloads word lists of other projects, about 200 MB, and tries every word in them. It takes about three minutes. Run it after a change to `src/index.js` or to the rules.
+
+Good first changes to the code:
+
+- An adapter for a library you use, such as Downshift, Algolia Autocomplete or AG Grid, in `src/adapters.js`, with a test.
+- An example app in [`examples/`](examples).
+- The rules in another programming language. The JSON files and `test/alphabets.json` are made to be shared.
 
 To add a library to the scores, add it to [`scoreboard/engines.js`](scoreboard/engines.js) with the settings its documentation recommends, then run `npm run scoreboard`.
 
@@ -66,6 +77,10 @@ To add a library to the scores, add it to [`scoreboard/engines.js`](scoreboard/e
 
 Copy a block in [`docs/i18n.js`](docs/i18n.js) and translate it.
 
+## What happens to your pull request
+
+The tests run on it by themselves. A language file is read word by word before it is merged, and you may get a question about a word. After the merge the site and the built files are updated by themselves, your name appears on your language's card, and you are added to [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 ## Be kind
 
-People here speak many languages and write in English as a second or third one. Correct words, not people.
+People here speak many languages and write in English as a second or third one. Correct words, not people. See the [code of conduct](CODE_OF_CONDUCT.md).

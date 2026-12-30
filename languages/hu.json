@@ -3,7 +3,8 @@
   "native": "Magyar",
   "reviewedBy": [],
   "same": [
-    { "typed": "gyozo", "stored": "Győző", "why": "accent left out" }
+    { "typed": "gyozo", "stored": "Győző", "why": "accent left out" },
+    { "typed": "erdő", "stored": "erdõ", "why": "older files have õ in place of ő" }
   ],
   "different": [
     { "typed": "kutya", "stored": "kacsa", "why": "dog, duck" }

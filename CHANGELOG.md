@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.0
+
+Please update: a search for a single invisible character (U+200C, on every Persian keyboard) made 0.1.0 hang.
+
+If you store `fold()` in a database, compute that column again. Keys have changed for ؤ and ئ, for ھ in Urdu, for ဩ in Burmese and for nasal consonants in Gujarati.
+
+Fixed
+
+- A single zero-width non-joiner no longer hangs the page.
+- Russian, Ukrainian, Bulgarian and other Cyrillic languages keep ж and з, ш and с, and ч and ц apart. A rule for Serbian had joined them, so роза (rose) found рожа (mug).
+- Urdu keeps کہا (said) and کھا (eat) apart.
+- Korean is found by its first consonants in decomposed text, such as file names from a Mac.
+- A rule for a letter also holds when a vowel or a stress mark is written on it: مَسْؤُول and مسئول.
+- Lists of more than 20,000 items are searched quickly at every key, and so are texts with many quotes. The memory in use has a limit.
+
+New
+
+- Names are found with or without their spaces and hyphens: عبدالرحمن and عبد الرحمن, danang and Đà Nẵng, wifi and wi-fi. Thanks to the reader on Reddit who tried it on Arabic names.
+- `score`, which is `rank` and a half more for the exact spelling. `filter` and `cmdkFilter` use it, so "får" comes before "far" when someone types "får".
+- `require` works everywhere, Jest included.
+- Second spellings in Gujarati, Burmese, Armenian and Catalan.
+- 64 more examples. Most of their words come from Unicode CLDR and from spelling dictionaries.
+- `npm run checks`, which tries 74,174 names and 6.5 million dictionary words, and a test of the whole alphabet of every language.
+- Bengali was checked by [ar-amitabh](https://github.com/ar-amitabh), who also added an example.
+
 ## 0.1.0
 
 The first version.

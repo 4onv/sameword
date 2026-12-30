@@ -3,7 +3,10 @@
   "native": "Shqip",
   "reviewedBy": [],
   "same": [
-    { "typed": "shqiperi", "stored": "Shqipëri", "why": "ë without its dots" }
+    { "typed": "shqiperi", "stored": "Shqipëri", "why": "ë without its dots" },
+    { "typed": "e hene", "stored": "e hënë", "why": "ë without its dots" }
   ],
-  "different": []
+  "different": [
+    { "typed": "Austri", "stored": "Australi", "why": "Austria, Australia" }
+  ]
 }

@@ -3,9 +3,11 @@
   "native": "Cymraeg",
   "reviewedBy": [],
   "same": [
-    { "typed": "ty", "stored": "Tŷ", "why": "the circumflex is left out" }
+    { "typed": "ty", "stored": "Tŷ", "why": "the circumflex is left out" },
+    { "typed": "tan", "stored": "tân", "why": "the circumflex is left out" }
   ],
   "different": [
-    { "typed": "ci", "stored": "cu", "why": "dog, dear" }
+    { "typed": "ci", "stored": "cu", "why": "dog, dear" },
+    { "typed": "Awstria", "stored": "Awstralia", "why": "Austria, Australia" }
   ]
 }

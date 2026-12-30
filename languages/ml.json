@@ -4,7 +4,8 @@
   "reviewedBy": [],
   "letters": { "ൺ": "ണ്", "ൻ": "ന്", "ർ": "ര്", "ൽ": "ല്", "ൾ": "ള്" },
   "same": [
-    { "typed": "അവൻ", "stored": "\u0d05\u0d35\u0d28\u0d4d\u200d", "why": "a chillu letter has an old and a new encoding" }
+    { "typed": "അവൻ", "stored": "\u0d05\u0d35\u0d28\u0d4d\u200d", "why": "a chillu letter has an old and a new encoding" },
+    { "typed": "ഞായറാഴ്ച", "stored": "ഞായറാഴ്\u200cച", "why": "an invisible non-joiner is left out" }
   ],
   "different": [
     { "typed": "പാൽ", "stored": "പുലി", "why": "milk, tiger" }

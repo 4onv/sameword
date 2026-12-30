@@ -9,6 +9,7 @@
   ],
   "different": [
     { "typed": "кот", "stored": "код", "why": "cat, code" },
-    { "typed": "мои", "stored": "мой", "why": "my (plural), my" }
+    { "typed": "мои", "stored": "мой", "why": "my (plural), my" },
+    { "typed": "роза", "stored": "рожа", "why": "rose, mug" }
   ]
 }

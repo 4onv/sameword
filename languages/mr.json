@@ -3,7 +3,8 @@
   "native": "मराठी",
   "reviewedBy": [],
   "same": [
-    { "typed": "मुंबई", "stored": "मुम्बई", "why": "both spellings are in use" }
+    { "typed": "मुंबई", "stored": "मुम्बई", "why": "both spellings are in use" },
+    { "typed": "123", "stored": "१२३", "why": "Devanagari digits" }
   ],
   "different": [
     { "typed": "मन", "stored": "मान", "why": "mind, honour" }

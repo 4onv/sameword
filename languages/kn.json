@@ -3,7 +3,8 @@
   "native": "ಕನ್ನಡ",
   "reviewedBy": [],
   "same": [
-    { "typed": "123", "stored": "೧೨೩", "why": "Kannada digits" }
+    { "typed": "123", "stored": "೧೨೩", "why": "Kannada digits" },
+    { "typed": "ಐಸ್ಲ್ಯಾಂಡಿಕ್", "stored": "ಐಸ್\u200cಲ್ಯಾಂಡಿಕ್", "why": "an invisible non-joiner is left out" }
   ],
   "different": [
     { "typed": "ಹಾಲು", "stored": "ಹುಲಿ", "why": "milk, tiger" }

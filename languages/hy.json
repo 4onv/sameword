@@ -2,8 +2,10 @@
   "language": "Armenian",
   "native": "Հայերեն",
   "reviewedBy": [],
+  "also": {"և": "եվ"},
   "same": [
-    { "typed": "երեւան", "stored": "Երևան", "why": "the և ligature and its two letters" }
+    { "typed": "երեւան", "stored": "Երևան", "why": "the և ligature and its two letters" },
+    { "typed": "Երևան", "stored": "ԵՐԵՎԱՆ", "why": "the capitals of և are written ԵՎ" }
   ],
   "different": [
     { "typed": "տուն", "stored": "տոն", "why": "house, holiday" }

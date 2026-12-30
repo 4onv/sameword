@@ -4,7 +4,8 @@
   "reviewedBy": [],
   "same": [
     { "typed": "nguyen", "stored": "Nguyễn", "why": "tone marks are left out" },
-    { "typed": "da nang", "stored": "Đà Nẵng", "why": "đ has no Unicode decomposition, so stripping marks does not help" }
+    { "typed": "da nang", "stored": "Đà Nẵng", "why": "đ has no Unicode decomposition, so stripping marks does not help" },
+    { "typed": "hanoi", "stored": "Hà Nội", "why": "often typed as one word" }
   ],
   "different": [
     { "typed": "cá", "stored": "cô", "why": "fish, aunt" }

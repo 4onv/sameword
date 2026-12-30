@@ -2,8 +2,11 @@
   "language": "Catalan",
   "native": "Català",
   "reviewedBy": [],
+  "also": {"·": ".", "ŀ": "l."},
   "same": [
-    { "typed": "parallel", "stored": "paral·lel", "why": "the middle dot is left out" }
+    { "typed": "parallel", "stored": "paral·lel", "why": "the middle dot is left out" },
+    { "typed": "col.legi", "stored": "col·legi", "why": "a full stop is typed for the middle dot" },
+    { "typed": "franca", "stored": "França", "why": "cedilla left out" }
   ],
   "different": [
     { "typed": "gat", "stored": "got", "why": "cat, glass" }

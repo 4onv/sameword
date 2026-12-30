@@ -3,7 +3,10 @@
   "native": "Lietuvių",
   "reviewedBy": [],
   "same": [
-    { "typed": "siauliai", "stored": "Šiauliai", "why": "accent left out" }
+    { "typed": "siauliai", "stored": "Šiauliai", "why": "accent left out" },
+    { "typed": "sestadienis", "stored": "šeštadienis", "why": "accent left out" }
   ],
-  "different": []
+  "different": [
+    { "typed": "Austrija", "stored": "Australija", "why": "Austria, Australia" }
+  ]
 }

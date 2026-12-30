@@ -2,9 +2,12 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>sameword</title>
+<title>sameword: search that finds the word, however people type it</title>
+<link rel="canonical" href="https://n3k4a-edu.github.io/sameword/">
 <meta name="description" content="Search that finds the word however people type it, in 75 languages. And a test that shows which languages your search gets wrong.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://n3k4a-edu.github.io/sameword/">
 <meta property="og:title" content="sameword">
 <meta property="og:description" content="Search that finds the word however people type it, in 75 languages.">
 <meta property="og:image" content="https://n3k4a-edu.github.io/sameword/social.png">
@@ -21,13 +24,14 @@
     <a class="hide" href="#scores" data-t="navScores">Scores</a>
     <a class="hide" href="#languages" data-t="navLanguages">Languages</a>
     <a class="hide" href="#use" data-t="navUse">Use it</a>
+    <a class="hide" href="https://www.npmjs.com/package/sameword">npm</a>
     <a href="https://github.com/n3k4a-Edu/sameword">GitHub</a>
     <select id="lang" aria-label="Language"></select>
   </nav>
   <div class="in top">
     <div class="say"><h1 data-t="title">Search that finds the word, however people type it</h1>
     <p class="lead" data-t="lead">People leave out accents, swap look-alike letters and type on the wrong keyboard. Most search boxes then say there is nothing to find.</p>
-      <button id="watch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span data-t="watch">Watch the film</span></button></div>
+      <div class="act"><button id="watch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span data-t="watch">Watch the film</span></button><button id="install" type="button" dir="ltr"><code>npm install sameword</code></button></div></div>
     <input id="q" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search">
     <div class="two" aria-live="polite">
       <div><h2 data-t="plain">Ordinary search</h2><div id="plain"></div></div>
@@ -44,6 +48,7 @@
   <p class="legend"><i></i><span data-t="alone">on its own</span><i class="y"></i><span data-t="together">with one line of sameword</span></p>
   <div id="board"></div>
   <p class="soft note"><span data-t="boardNote">The examples were written for this project, so sameword passes nearly all of them by design. Chinese needs an extra table. If a library deserves better settings, send them.</span> <a href="https://github.com/n3k4a-Edu/sameword/blob/main/scoreboard/engines.js">engines.js</a></p>
+  <p class="proof"><span id="proof"></span> <a href="https://github.com/n3k4a-Edu/sameword#how-it-is-tested" data-t="how">How it is tested</a></p>
 </div></section>
 
 <section id="languages" class="tint"><div class="in">
@@ -57,13 +62,13 @@
 <section id="use"><div class="in">
   <h2 data-t="useTitle">Add it to the search you have</h2>
   <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="code"><button id="copy" data-t="copy">Copy</button><pre dir="ltr"><code id="code"></code></pre></div>
+  <div class="code"><button id="copy" data-t="copy">Copy</button><pre dir="ltr" tabindex="0"><code id="code"></code></pre></div>
 </div></section>
 
 <section class="ink"><div class="in split">
   <div><h2 data-t="checkTitle">Test your own search</h2>
   <p data-t="checkLead">Export a function that says whether a typed word is found in a text. The test tells you which languages it gets wrong, and why.</p></div>
-  <pre dir="ltr"><code>$ npx sameword check \
+  <pre dir="ltr" tabindex="0"><code>$ npx sameword check \
     ./my-search.js
 
 Polish (pl)
