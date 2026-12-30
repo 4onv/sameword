@@ -1,13 +1,14 @@
 {
   "language": "Bengali",
   "native": "বাংলা",
-  "reviewedBy": [],
+  "reviewedBy": ["ar-amitabh"],
   "letters": { "ৎ": "ত্" },
   "same": [
     { "typed": "\u09b9\u09df", "stored": "হয়", "why": "one character or two for the same letter" },
     { "typed": "123", "stored": "১২৩", "why": "Bengali digits" }
   ],
   "different": [
-    { "typed": "দিন", "stored": "দান", "why": "day, donation" }
+    { "typed": "দিন", "stored": "দান", "why": "day, donation" },
+    { "typed": "দিন", "stored": "দীন", "why": "day, poor" }
   ]
 }
