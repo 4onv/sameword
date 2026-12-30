@@ -85,7 +85,8 @@ function inPlace(unit, before, next) {
 /** A text folded in every way: three times { key, from }, or the same one again where nothing changes. */
 function build(text) {
   if (PLAIN.test(text)) { const form = { key: text.toLowerCase(), from: null }; return [form, form, form] }
-  const list = text.replace(/([\u0e4d\u0ecd])([\u0e48-\u0e4b\u0ec8-\u0ecb])/g, '$2$1').match(UNIT) ?? []
+  // In Thai and Lao the tone mark comes before am, but people type them in either order: น้ำ and นำ้.
+  const list = text.replace(/([\u0e33\u0e4d\u0eb3\u0ecd])([\u0e48-\u0e4b\u0ec8-\u0ecb])/g, '$2$1').match(UNIT) ?? []
   const folded = [], differs = [true, false, false]
   let even = true // every unit is one character and folds to one, so positions need no list
   for (let i = 0; i < list.length; i++) {

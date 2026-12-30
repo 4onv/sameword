@@ -4,6 +4,7 @@
   "reviewedBy": ["Thakonkert"],
   "same": [
     { "typed": "นํ้า", "stored": "น้ำ", "why": "sara am represented by separate nikhahit and sara aa (not the usual Thai typing order)" },
+    { "typed": "นำ้", "stored": "น้ำ", "why": "the tone mark typed after am instead of before it" },
     { "typed": "123", "stored": "๑๒๓", "why": "Thai digits" }
   ],
   "different": [

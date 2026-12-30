@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Thai and Lao words are found when the tone mark is typed after am: นำ้ and น้ำ. Thanks to [Thakonkert](https://github.com/Thakonkert), who checked Thai and reported it.
+- A Vue example by [namanraii](https://github.com/namanraii).
+
 ## 0.2.0
 
 Please update: a search for a single invisible character (U+200C, on every Persian keyboard) made 0.1.0 hang.

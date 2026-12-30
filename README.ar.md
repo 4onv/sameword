@@ -61,7 +61,7 @@ new MiniSearch({ fields: ['name'], ...miniSearchOptions })
 
 <div dir="rtl">
 
-[شاهد cmdk من غيره ومعه](https://n3k4a-edu.github.io/sameword/cmdk/) جنبًا إلى جنب، أو اقرأ [كود الصفحة](examples/cmdk/main.jsx).
+[شاهد cmdk من غيره ومعه](https://n3k4a-edu.github.io/sameword/cmdk/) جنبًا إلى جنب، أو اقرأ [كود الصفحة](examples/cmdk/main.jsx). وهناك [صفحة مثلها بـVue](https://n3k4a-edu.github.io/sameword/vue/) و[كودها](examples/vue/App.vue).
 
 ## النتائج
 
@@ -72,20 +72,20 @@ new MiniSearch({ fields: ['name'], ...miniSearchOptions })
 <!-- scoreboard -->
 | | Downloads a month | Languages right | With sameword | Words not found | Words confused |
 |---|--:|--:|--:|--:|--:|
-| [cmdk](https://www.npmjs.com/package/cmdk) | 217M | 2 | **74** | 162 | 16 |
-| [fuzzysort](https://www.npmjs.com/package/fuzzysort) | 99M | 32 | **69** | 82 | 3 |
-| [fuse.js](https://www.npmjs.com/package/fuse.js) | 87M | 25 | **70** | 98 | 18 |
-| [remove-accents](https://www.npmjs.com/package/remove-accents) | 71M | 26 |  | 115 | 3 |
-| [react-select](https://www.npmjs.com/package/react-select) | 50M | 24 | **74** | 117 | 0 |
-| [minisearch](https://www.npmjs.com/package/minisearch) | 31M | 1 | **71** | 176 | 0 |
-| [diacritics](https://www.npmjs.com/package/diacritics) | 20M | 25 |  | 113 | 0 |
-| [match-sorter](https://www.npmjs.com/package/match-sorter) | 20M | 27 | **67** | 109 | 3 |
+| [cmdk](https://www.npmjs.com/package/cmdk) | 224M | 2 | **74** | 162 | 16 |
+| [fuzzysort](https://www.npmjs.com/package/fuzzysort) | 100M | 32 | **69** | 83 | 3 |
+| [fuse.js](https://www.npmjs.com/package/fuse.js) | 88M | 25 | **70** | 98 | 18 |
+| [remove-accents](https://www.npmjs.com/package/remove-accents) | 73M | 26 |  | 116 | 3 |
+| [react-select](https://www.npmjs.com/package/react-select) | 51M | 24 | **74** | 118 | 0 |
+| [minisearch](https://www.npmjs.com/package/minisearch) | 31M | 1 | **71** | 177 | 0 |
+| [diacritics](https://www.npmjs.com/package/diacritics) | 21M | 25 |  | 114 | 0 |
+| [match-sorter](https://www.npmjs.com/package/match-sorter) | 20M | 27 | **67** | 110 | 3 |
 | [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 23 | **70** | 87 | 17 |
 | [@stll/text-normalize](https://www.npmjs.com/package/@stll/text-normalize) | 18K | 28 |  | 80 | 5 |
-| [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 27 |  | 108 | 0 |
-| [@talkbar/search-text](https://www.npmjs.com/package/@talkbar/search-text) | 251 | 28 |  | 86 | 1 |
+| [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 27 |  | 109 | 0 |
+| [@talkbar/search-text](https://www.npmjs.com/package/@talkbar/search-text) | 251 | 28 |  | 87 | 1 |
 | `Intl.Collator` |  | 30 |  | 81 | 3 |
-| `normalize("NFD")` |  | 22 |  | 118 | 4 |
+| `normalize("NFD")` |  | 22 |  | 119 | 4 |
 | `normalize("NFD") and \p{M}` |  | 21 |  | 110 | 18 |
 | **sameword** |  | 74 |  | 2 | 0 |
 <!-- /scoreboard -->
@@ -122,7 +122,7 @@ npx sameword check ./my-search.js
 
 ## هل لغتك صحيحة هنا؟
 
-كل لغة ملف صغير واحد، وقد راجع [التركية](https://github.com/n3k4a-Edu/sameword/pull/22) و[البنغالية](https://github.com/n3k4a-Edu/sameword/pull/38) من يقرؤهما ويكتبهما. أما اللغات الـ73 الباقية فما زالت تحتاج إلى مراجعة، وهذه أنفع مساهمة يمكنك تقديمها. اختر لغتك من [الطلبات المفتوحة](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)، ففي كل طلب الأمثلة التي تحتاج إلى مراجعة. والتفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md)، ولا تحتاج إلى تثبيت أي شيء. وأسماء كل من راجعوا لغة في [CONTRIBUTORS.md](CONTRIBUTORS.md).
+كل لغة ملف صغير واحد، وقد راجع [التركية](https://github.com/n3k4a-Edu/sameword/pull/22) و[البنغالية](https://github.com/n3k4a-Edu/sameword/pull/38) و[التايلاندية](https://github.com/n3k4a-Edu/sameword/pull/46) من يقرؤها ويكتبها. أما اللغات الـ72 الباقية فما زالت تحتاج إلى مراجعة، وهذه أنفع مساهمة يمكنك تقديمها. اختر لغتك من [الطلبات المفتوحة](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)، ففي كل طلب الأمثلة التي تحتاج إلى مراجعة. والتفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md)، ولا تحتاج إلى تثبيت أي شيء. وأسماء كل من راجعوا لغة في [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## الرخصة
 
