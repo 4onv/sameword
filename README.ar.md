@@ -26,14 +26,8 @@
 </div>
 
 ```sh
-npm install github:n3k4a-Edu/sameword
+npm install sameword
 ```
-
-<div dir="rtl">
-
-سيكون على npm قريبًا. وحتى ذلك الحين ثبّته من هنا.
-
-</div>
 
 ```js
 import { includes, filter, parts, fold } from 'sameword'
@@ -107,7 +101,7 @@ export default (text, typed) => mySearch([text], typed).length > 0
 ```
 
 ```sh
-npx github:n3k4a-Edu/sameword check ./my-search.js
+npx sameword check ./my-search.js
 ```
 
 <div dir="rtl">

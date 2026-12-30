@@ -23,10 +23,8 @@ Stripping every mark is not the answer either. It turns दिन (day) and द�
 ## Use it
 
 ```sh
-npm install github:n3k4a-Edu/sameword
+npm install sameword
 ```
-
-It will be on npm soon. Until then, install it from here.
 
 ```js
 import { includes, filter, parts, find, same, fold } from 'sameword'
@@ -105,7 +103,7 @@ export default (text, typed) => mySearch([text], typed).length > 0
 ```
 
 ```sh
-npx github:n3k4a-Edu/sameword check ./my-search.js
+npx sameword check ./my-search.js
 ```
 
 ```
