@@ -84,7 +84,7 @@ $('find').addEventListener('input', grid); $('all').addEventListener('click', ()
 
 // The code
 const CODE = {
-  JavaScript: `npm install github:n3k4a-Edu/sameword\n\nimport { filter, parts, includes } from 'sameword'\n\nincludes('أحمد عبد الرحمن', 'احمد')      // true\nfilter(cities, 'lodz', (c) => c.name)    // finds Łódź, best match first\nparts('Anna Müller', 'mueller')          // [{ text: 'Anna ', match: false },\n                                         //  { text: 'Müller', match: true }]`,
+  JavaScript: `npm install sameword\n\nimport { filter, parts, includes } from 'sameword'\n\nincludes('أحمد عبد الرحمن', 'احمد')      // true\nfilter(cities, 'lodz', (c) => c.name)    // finds Łódź, best match first\nparts('Anna Müller', 'mueller')          // [{ text: 'Anna ', match: false },\n                                         //  { text: 'Müller', match: true }]`,
   cmdk: `import { cmdkFilter } from 'sameword/adapters'\n\n<Command filter={cmdkFilter}>\n  ...\n</Command>`,
   'fuse.js': `import Fuse from 'fuse.js'\nimport { fuseGetFn, fold } from 'sameword/adapters'\n\nconst fuse = new Fuse(people, { keys: ['name'], getFn: fuseGetFn(Fuse) })\nfuse.search(fold(typed))`,
   'react-select': `import { reactSelectFilter } from 'sameword/adapters'\n\n<Select options={options} filterOption={reactSelectFilter} />`,
