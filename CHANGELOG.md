@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- A question mark, a comma or a full stop after the last word no longer hides the result, in any script: كيف حالك؟ finds كيف حالك. Reported by a reader on Reddit.
+
 ## 0.2.1
 
 - Thai and Lao words are found when the tone mark is typed after am: นำ้ and น้ำ. Thanks to [Thakonkert](https://github.com/Thakonkert), who checked Thai and reported it.
