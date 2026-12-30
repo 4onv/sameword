@@ -219,13 +219,22 @@ function equal(a, b) {
 
 const string = (value) => String(value ?? '')
 const plain = (text) => text.normalize('NFC').toLowerCase()
+// A question mark, a comma or a full stop after the last word, in any script: ؟ ، ۔ । 。 A # or a % is part of a name.
+const MARK = /[\p{Terminal_Punctuation}…\s]/u
+function unmarked(typed) {
+  let end = typed.length
+  while (end && MARK.test(typed[end - 1])) end--
+  return typed.slice(0, end)
+}
 
 /** Every place `typed` occurs in `text`, as [start, end] positions in the original text. */
 export function find(text, typed) {
   text = string(text); typed = string(typed).trim()
   if (!typed) return []
   const hits = direct(text, typed)
-  return hits.length ? hits : joined(text, typed)
+  if (hits.length) return hits
+  const spaced = joined(text, typed), words = unmarked(typed)
+  return spaced.length || words === typed ? spaced : find(text, words)
 }
 
 /** Whether `typed` occurs in `text`. */
@@ -243,15 +252,25 @@ export function parts(text, typed) {
   return out
 }
 
-/** How well `typed` fits: 4 the whole text, 3 its start, 2 the start of a word, 1 inside a word or its words apart, 0 not at all. */
+/**
+ * How well `typed` fits: 4 the whole text, 3 its start, 2 the start of a word, 1 inside a word or its words apart, 0 not at all.
+ * One less, but not 0, when it fits only without the mark at its end: "Cairo?" for Cairo.
+ */
 export function rank(text, typed) {
   text = string(text).trim(); typed = string(typed).trim()
   if (!typed) return 1
+  const r = fit(text, typed), words = unmarked(typed)
+  if (r || !words || words === typed) return r
+  const without = fit(text, words)
+  return without > 1 ? without - 1 : without
+}
+
+function fit(text, typed) {
   const hits = direct(text, typed)
   if (hits.length) return equal(text, typed) ? 4 : hits[0][0] === 0 ? 3 : hits.some(([a]) => !LETTER_LIKE.test(text[a - 1])) ? 2 : 1
   const spaced = joined(text, typed)
   if (spaced.length) return spaced[0][1] - spaced[0][0] === text.length ? 4 : 2
-  const words = typed.split(/\s+/u)
+  const words = typed.split(/\s+/u).map(unmarked).filter(Boolean)
   return words.length > 1 && words.every((w) => direct(text, w).length) ? 1 : 0
 }
 

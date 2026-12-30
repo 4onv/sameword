@@ -129,3 +129,15 @@ test('a long list is searched quickly', () => {
   filter(list, 'احمد 99'); const start = performance.now(); filter(list, 'احمد 999')
   assert.ok(performance.now() - start < 1000)
 })
+
+test('a mark after the last word does not hide the result', () => {
+  for (const [typed, text] of [['كيف حالك؟', 'كيف حالك'], ['القاهره،', 'القاهرة'], ['سلام۔', 'سلام'], ['東京。', '東京'], ['नमस्ते।', 'नमस्ते'], ['ሰላም።', 'ሰላም'], ['Cairo?', 'Cairo'], ['cairo ...', 'New Cairo'], ['hello…', 'Hello']]) {
+    assert.ok(includes(text, typed), typed); assert.ok(score(text, typed) > 0, typed)
+  }
+  assert.deepEqual(find('New Cairo', 'cairo?'), [[4, 9]])
+  assert.equal(rank('Anna Müller', 'muller, anna'), 1)
+  // What has the mark too comes first, and a mark that is part of a name still counts.
+  assert.deepEqual(filter(['What', 'What?'], 'what?'), ['What?', 'What'])
+  assert.deepEqual(filter(['v1', 'v1.2'], 'v1.'), ['v1.2', 'v1'])
+  for (const [typed, text] of [['c#', 'C'], ['c++', 'C'], ['50%', '50'], ['?', 'abc'], ['...', 'abc']]) assert.ok(!includes(text, typed), typed)
+})
