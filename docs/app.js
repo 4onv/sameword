@@ -1,7 +1,7 @@
 import { parts, rank, filter, fold, use } from './lib/index.js'
 import { languages } from './lib/languages.js'
 import { chinese } from './lib/chinese.js'
-import { board, keys } from './data.js'
+import { board, checks, keys } from './data.js'
 import { text } from './i18n.js'
 use(chinese)
 
@@ -17,6 +17,8 @@ function speak(next) {
   lang = text[next] ? next : 'en'
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; $('lang').value = lang
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t)
+  const n = (x, o) => new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, o).format(x)
+  $('proof').textContent = t('proof').replace('{names}', n(checks.names)).replace('{all}', board.languages).replace('{words}', n(checks.words, { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 1, roundingMode: 'trunc' })).replace('{books}', checks.dictionaries)
   search(); scores(); grid()
 }
 
@@ -95,6 +97,8 @@ const CODE = {
 const pick = (name) => { $('code').textContent = CODE[name]; for (const b of $('tabs').children) b.setAttribute('aria-selected', b.textContent === name) }
 $('tabs').append(...Object.keys(CODE).map((name) => el('button', { type: 'button', role: 'tab', textContent: name, onclick: () => pick(name) }))); pick('JavaScript')
 $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = t('copied'); setTimeout(() => { $('copy').textContent = t('copy') }, 1600) } catch {} })
+
+$('install').addEventListener('click', async () => { const c = $('install').firstChild, was = 'npm install sameword'; try { await navigator.clipboard.writeText(was); c.textContent = t('copied'); setTimeout(() => { c.textContent = was }, 1600) } catch {} })
 
 $('lang').append(...Object.entries(text).map(([value, { name }]) => el('option', { value, textContent: name })))
 $('lang').addEventListener('change', () => { store.set('sameword-lang', $('lang').value); speak($('lang').value) })
