@@ -1,0 +1,16 @@
+name: Outside word lists
+# Slow, so it runs after a merge and once a week, not on every pull request.
+on:
+  push: { branches: [main], paths: ['languages/**', 'src/index.js', 'checks/**'] }
+  schedule: [{ cron: '23 5 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run build
+      - run: npm run checks
