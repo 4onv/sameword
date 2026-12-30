@@ -2,7 +2,7 @@ name: Build after a merge
 on:
   push:
     branches: [main]
-    paths: ['languages/**', 'src/**', 'scripts/**', 'scoreboard/results.json']
+    paths: ['languages/**', 'src/**', 'scripts/**', 'scoreboard/results.json', 'translations/**']
 permissions: { contents: write, pages: write }
 jobs:
   build:
