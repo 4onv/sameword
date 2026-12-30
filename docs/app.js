@@ -12,10 +12,11 @@ const byCode = new Map(languages.map((l) => [l.code, l]))
 
 // The words of the page
 let lang = 'en'
+const RTL = new Set(['ar', 'ckb', 'fa', 'he', 'ps', 'ug', 'ur', 'yi'])
 const t = (k) => text[lang][k] ?? text.en[k]
 function speak(next) {
   lang = text[next] ? next : 'en'
-  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; $('lang').value = lang
+  document.documentElement.lang = lang; document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr'; $('lang').value = lang
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t)
   const n = (x, o) => new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, o).format(x)
   $('proof').textContent = t('proof').replace('{names}', n(checks.names)).replace('{all}', board.languages).replace('{words}', n(checks.words, { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 1, roundingMode: 'trunc' })).replace('{books}', checks.dictionaries)
@@ -78,7 +79,7 @@ function grid() {
   $('all').hidden = everything || typed || found.length < 13; $('all').textContent = t('all').replace('{n}', languages.length)
   $('grid').replaceChildren(...(everything || typed ? found : [...found].sort((a, b) => (b.code === lang) - (a.code === lang)).slice(0, 12)).map((l) => {
     const x = l.same[0]
-    return el('article', {}, el('h3', {}, el('bdi', { textContent: l.native }), ' ', el('small', { textContent: l.language })), el('p', {}, el('bdi', { textContent: x.typed }), lang === 'ar' ? ' ← ' : ' → ', el('bdi', { textContent: x.stored })),
+    return el('article', {}, el('h3', {}, el('bdi', { textContent: l.native }), ' ', el('small', { textContent: l.language })), el('p', {}, el('bdi', { textContent: x.typed }), RTL.has(lang) ? ' ← ' : ' → ', el('bdi', { textContent: x.stored })),
       l.reviewedBy.length ? el('a', { href: `https://github.com/${l.reviewedBy[0]}`, textContent: `${t('reviewed')} ${l.reviewedBy.join(', ')}` }) : el('a', { href: `${REPO}/edit/main/languages/${l.code}.json`, textContent: t('needs') }))
   }))
 }
@@ -103,7 +104,7 @@ $('install').addEventListener('click', async () => { const c = $('install').firs
 $('lang').append(...Object.entries(text).map(([value, { name }]) => el('option', { value, textContent: name })))
 $('lang').addEventListener('change', () => { store.set('sameword-lang', $('lang').value); speak($('lang').value) })
 $('q').value = 'احمد'
-speak(store.get('sameword-lang') ?? navigator.languages?.map((l) => l.slice(0, 2)).find((l) => text[l]) ?? 'en')
+speak(store.get('sameword-lang') ?? navigator.languages?.map((l) => l.split('-')[0]).find((l) => text[l]) ?? 'en')
 
 try {
   const { keyboard } = await import('./keys3d.js')
