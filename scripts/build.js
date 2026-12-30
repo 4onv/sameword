@@ -6,9 +6,9 @@ export function load() {
     .map((f) => ({ code: f.slice(0, -5), ...JSON.parse(readFileSync(new URL('languages/' + f, root), 'utf8')) }))
 }
 export function build(languages = load()) {
-  const letters = {}, also = {}, keep = new Set(), owner = {}
+  const letters = {}, also = {}, latin = {}, keep = new Set(), owner = {}
   for (const l of languages) {
-    for (const [name, table] of [['letters', letters], ['also', also]]) for (const [k, v] of Object.entries(l[name] ?? {})) {
+    for (const [name, table] of [['letters', letters], ['also', also], ['latin', latin]]) for (const [k, v] of Object.entries(l[name] ?? {})) {
       if (k in table && table[k] !== v) throw new Error(`${l.code} and ${owner[name + k]} disagree about "${k}" in "${name}": "${v}" and "${table[k]}"`)
       table[k] = v; owner[name + k] = l.code
     }
@@ -17,7 +17,7 @@ export function build(languages = load()) {
   const note = '// Made by scripts/build.js from languages/*.json. Edit those files, then run `npm run build`.\n'
   const cases = languages.map(({ code, language, native, reviewedBy, same, different }) => ({ code, language, native, reviewedBy, same, different }))
   return {
-    'src/letters.js': `${note}export const LETTERS = ${JSON.stringify(letters)}\nexport const ALSO = ${JSON.stringify(also)}\nexport const KEEP = ${JSON.stringify([...keep].join(''))}\n`,
+    'src/letters.js': `${note}export const LETTERS = ${JSON.stringify(letters)}\nexport const ALSO = ${JSON.stringify(also)}\nexport const LATIN = ${JSON.stringify(latin)}\nexport const KEEP = ${JSON.stringify([...keep].join(''))}\n`,
     'src/languages.js': `${note}export const languages = [\n${cases.map((c) => '  ' + escape(JSON.stringify(c))).join(',\n')}\n]\n`,
   }
 }
