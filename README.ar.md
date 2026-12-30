@@ -61,6 +61,8 @@ new MiniSearch({ fields: ['name'], ...miniSearchOptions })
 
 <div dir="rtl">
 
+[شاهد cmdk من غيره ومعه](https://n3k4a-edu.github.io/sameword/cmdk/) جنبًا إلى جنب، أو اقرأ [كود الصفحة](examples/cmdk/main.jsx).
+
 ## النتائج
 
 عدد اللغات التي تنجح فيها كل مكتبة نجاحًا كاملًا، وحدها ثم مع sameword. الإعدادات في [engines.js](scoreboard/engines.js).

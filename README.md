@@ -73,7 +73,7 @@ import { cmdkFilter, reactSelectFilter } from 'sameword/adapters'
 <Select filterOption={reactSelectFilter} />
 ```
 
-[Open the cmdk example](https://stackblitz.com/github/n3k4a-Edu/sameword/tree/main/examples/cmdk) in your browser, or read [its code](examples/cmdk/main.jsx).
+[See cmdk with and without it](https://n3k4a-edu.github.io/sameword/cmdk/), side by side, or read [the code of that page](examples/cmdk/main.jsx).
 
 ```js
 import { fuseGetFn, miniSearchOptions, fold, folds } from 'sameword/adapters'
