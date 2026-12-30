@@ -75,6 +75,8 @@ import { cmdkFilter, reactSelectFilter } from 'sameword/adapters'
 
 [See cmdk with and without it](https://n3k4a-edu.github.io/sameword/cmdk/), side by side, or read [the code of that page](examples/cmdk/main.jsx).
 
+The [Vue example](examples/vue/App.vue) compares an ordinary computed filter with `filter` and `parts` from sameword. Run `npm install && npm run dev` in `examples/vue`.
+
 ```js
 import { fuseGetFn, miniSearchOptions, fold, folds } from 'sameword/adapters'
 
