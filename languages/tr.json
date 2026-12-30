@@ -1,7 +1,7 @@
 {
   "language": "Turkish",
   "native": "Türkçe",
-  "reviewedBy": [],
+  "reviewedBy": ["brawlokan12-maker"],
   "letters": { "ı": "i" },
   "same": [
     { "typed": "istanbul", "stored": "İstanbul", "why": "the capital of i has a dot" },
