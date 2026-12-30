@@ -1,3 +1,5 @@
+cjs/
+checks/package-lock.json
 node_modules/
 *.tgz
 .DS_Store
