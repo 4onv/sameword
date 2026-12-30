@@ -1,6 +1,6 @@
 {
   "name": "sameword",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Search that finds the word however people type it, in 75 languages. And a test that shows which languages your search gets wrong.",
   "keywords": ["search", "accent-insensitive", "diacritics", "remove-accents", "i18n", "internationalization", "unicode", "normalize", "arabic", "hebrew", "persian", "turkish", "hindi", "japanese", "korean", "chinese", "vietnamese", "highlight", "filter", "autocomplete", "combobox", "cmdk", "fuse.js", "match-sorter", "conformance", "test-suite"],
   "license": "MIT",
@@ -10,21 +10,37 @@
   "bugs": "https://github.com/n3k4a-Edu/sameword/issues",
   "type": "module",
   "sideEffects": false,
+  "main": "./cjs/index.cjs",
+  "module": "./src/index.js",
   "types": "./src/index.d.ts",
   "exports": {
-    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
-    "./adapters": { "types": "./src/adapters.d.ts", "default": "./src/adapters.js" },
-    "./check": { "types": "./src/check.d.ts", "default": "./src/check.js" },
-    "./chinese": { "types": "./src/chinese.d.ts", "default": "./src/chinese.js" },
+    ".": {
+      "require": { "types": "./cjs/index.d.cts", "default": "./cjs/index.cjs" },
+      "default": { "types": "./src/index.d.ts", "default": "./src/index.js" }
+    },
+    "./adapters": {
+      "require": { "types": "./cjs/adapters.d.cts", "default": "./cjs/adapters.cjs" },
+      "default": { "types": "./src/adapters.d.ts", "default": "./src/adapters.js" }
+    },
+    "./check": {
+      "require": { "types": "./cjs/check.d.cts", "default": "./cjs/check.cjs" },
+      "default": { "types": "./src/check.d.ts", "default": "./src/check.js" }
+    },
+    "./chinese": {
+      "require": { "types": "./cjs/chinese.d.cts", "default": "./cjs/chinese.cjs" },
+      "default": { "types": "./src/chinese.d.ts", "default": "./src/chinese.js" }
+    },
     "./languages/*.json": "./languages/*.json",
     "./package.json": "./package.json"
   },
   "bin": { "sameword": "bin/sameword.js" },
-  "files": ["src", "languages", "bin", "NOTICE"],
-  "engines": { "node": ">=20.19" },
+  "files": ["src", "cjs", "languages", "bin", "NOTICE", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
   "scripts": {
     "build": "node scripts/build.js && node scripts/site.js",
     "test": "node --test",
+    "prepack": "node scripts/build.js && node scripts/cjs.js",
+    "checks": "cd checks && npm install --ignore-scripts --no-audit --no-fund && node run.js",
     "types": "npx --yes -p typescript@5 tsc -p test",
     "scoreboard": "cd scoreboard && npm install --ignore-scripts --no-audit --no-fund && node run.js && cd .. && npm run build"
   }
