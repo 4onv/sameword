@@ -79,6 +79,14 @@ test('a name is found however it is spaced', () => {
   for (let i = 1; i <= 9; i++) assert.ok(includes('عبد الرحمن', 'عبدالرحمن'.slice(0, i)), 'it stays in the list while it is typed')
 })
 
+test('Arabic names and words are found the way a reader on Reddit types them', () => {
+  const typed = [
+    ['اسلام', 'إسلام'], ['فاطمه', 'فاطمة'], ['محمد', 'محـــمد'], ['يوسف', 'يُوسُف'], ['علي', 'على'], ['هنا', 'هُنَا'],
+    ['قهوه', 'قهوة'], ['الشرقيه', 'الشرقية'], ['مغسله', 'مغسلة'], ['أبوبكر', 'أبو بكر'], ['ابو بكر', 'أبو بكر'], ['عبد الله', 'عبدالله'], ['cafe', 'café']
+  ]
+  for (const [query, value] of typed) assert.equal(rank(value, query), 4, `${query} and ${value}`)
+})
+
 test('words that only touch are not joined', () => {
   for (const [text, typed] of [['an apple', 'ana'], ['magic atlas', 'cat'], ['I am Sam', 'iam'], ['cat apple', 'cata'], ['amanda', 'a man']]) assert.ok(!includes(text, typed), `${typed} in ${text}`)
   assert.deepEqual(filter(['no table here', 'a notable event', 'notable'], 'notable'), ['notable', 'a notable event', 'no table here'])

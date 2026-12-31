@@ -1,8 +1,10 @@
 # Changelog
 
-## Next
+## 0.2.2
 
 - A question mark, a comma or a full stop after the last word no longer hides the result, in any script: كيف حالك؟ finds كيف حالك. Reported by a reader on Reddit.
+- 13 more Arabic searches are tested, from a list by a reader on Reddit. All of them already worked.
+- The scoreboard uses match-sorter 8.4.10, which now gets 28 of the 75 languages right.
 
 ## 0.2.1
 
