@@ -122,7 +122,23 @@ npx sameword check ./my-search.js
 
 ## هل لغتك صحيحة هنا؟
 
-كل لغة ملف صغير واحد، وقد راجع [التركية](https://github.com/n3k4a-Edu/sameword/pull/22) و[البنغالية](https://github.com/n3k4a-Edu/sameword/pull/38) و[التايلاندية](https://github.com/n3k4a-Edu/sameword/pull/46) من يقرؤها ويكتبها. أما اللغات الـ72 الباقية فما زالت تحتاج إلى مراجعة، وهذه أنفع مساهمة يمكنك تقديمها. اختر لغتك من [الطلبات المفتوحة](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)، ففي كل طلب الأمثلة التي تحتاج إلى مراجعة. والتفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md)، ولا تحتاج إلى تثبيت أي شيء. وأسماء كل من راجعوا لغة في [CONTRIBUTORS.md](CONTRIBUTORS.md).
+كل لغة ملف صغير واحد، ومعظم اللغات ما زالت تحتاج إلى من يقرؤها ويكتبها ليراجعها، وهذه أنفع مساهمة يمكنك تقديمها. اختر لغتك من [الطلبات المفتوحة](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)، ففي كل طلب الأمثلة التي تحتاج إلى مراجعة. يستغرق ذلك دقائق ولا يحتاج إلى تثبيت أي شيء، والتفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## المساهمون
+
+<!-- Made by scripts/contributors.js. -->
+اللغات التي راجعها من يقرؤها ويكتبها حتى الآن: 3 من 75.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="160"><a href="https://github.com/ar-amitabh"><img src="https://github.com/ar-amitabh.png?size=200" width="100" height="100" alt=""><br><sub><b>ar-amitabh</b></sub></a><br><kbd>হ</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Aar-amitabh">مراجعة البنغالية</a></sub></td>
+    <td align="center" valign="top" width="160"><a href="https://github.com/brawlokan12-maker"><img src="https://github.com/brawlokan12-maker.png?size=200" width="100" height="100" alt=""><br><sub><b>brawlokan12-maker</b></sub></a><br><kbd>ı</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Abrawlokan12-maker">مراجعة التركية</a></sub></td>
+    <td align="center" valign="top" width="160"><a href="https://github.com/namanraii"><img src="https://github.com/namanraii.png?size=200" width="100" height="100" alt=""><br><sub><b>namanraii</b></sub></a><br><kbd>Vue</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Anamanraii">كتابة مثال Vue</a></sub></td>
+    <td align="center" valign="top" width="160"><a href="https://github.com/Thakonkert"><img src="https://github.com/Thakonkert.png?size=200" width="100" height="100" alt=""><br><sub><b>Thakonkert</b></sub></a><br><kbd>น้</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3AThakonkert">مراجعة التايلاندية</a></sub></td>
+    <td align="center" valign="top" width="160"><a href="https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://github.com/n3k4a-Edu/sameword/raw/main/docs/you.svg" width="100" height="100" alt=""><br><sub><b>أنت</b></sub></a><br><kbd>?</kbd><br><sub>اختر لغتك</sub></td>
+  </tr>
+</table>
+<!-- End of the contributors. -->
 
 ## الرخصة
 

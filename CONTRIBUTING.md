@@ -13,6 +13,8 @@ You may write issues and pull requests in your own language.
 3. Add what is missing. Two or three good examples are better than twenty similar ones.
 4. Put your GitHub name in `reviewedBy`, and open a pull request.
 
+After the merge, your name and picture appear in the [README](README.md#contributors) by themselves.
+
 ```json
 {
   "language": "Polish",
