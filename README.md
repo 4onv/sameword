@@ -100,9 +100,9 @@ How many languages each library gets completely right, on its own and with samew
 | [fuse.js](https://www.npmjs.com/package/fuse.js) | 88M | 25 | **70** | 98 | 18 |
 | [remove-accents](https://www.npmjs.com/package/remove-accents) | 73M | 26 |  | 116 | 3 |
 | [react-select](https://www.npmjs.com/package/react-select) | 51M | 24 | **74** | 118 | 0 |
-| [minisearch](https://www.npmjs.com/package/minisearch) | 31M | 1 | **71** | 177 | 0 |
+| [minisearch](https://www.npmjs.com/package/minisearch) | 32M | 1 | **71** | 177 | 0 |
 | [diacritics](https://www.npmjs.com/package/diacritics) | 21M | 25 |  | 114 | 0 |
-| [match-sorter](https://www.npmjs.com/package/match-sorter) | 20M | 27 | **67** | 110 | 3 |
+| [match-sorter](https://www.npmjs.com/package/match-sorter) | 21M | 28 | **67** | 104 | 3 |
 | [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 23 | **70** | 87 | 17 |
 | [@stll/text-normalize](https://www.npmjs.com/package/@stll/text-normalize) | 18K | 28 |  | 80 | 5 |
 | [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 27 |  | 109 | 0 |
