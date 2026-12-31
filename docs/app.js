@@ -30,18 +30,23 @@ const show = (host, found, typed) => {
   if (!found.length) return host.replaceChildren(el('p', { className: 'none', textContent: t('none') }))
   host.replaceChildren(el('ul', {}, ...found.slice(0, 3).map(({ word, native }) => el('li', {}, el('bdi', {}, ...(typed ? parts(word, typed).map((p) => (p.match ? el('mark', { textContent: p.text }) : p.text)) : [word])), el('small', { textContent: native, dir: 'auto' })))))
 }
-let press = () => {}
+let press = () => {}, pressed = null
+// The word a key types: one with the letter on the key, if there is one, and not a number, which many languages share.
+const sample = (l) => {
+  const low = (s) => s.normalize('NFC').toLowerCase(), letter = low(keys[l.code]), list = l.same.filter((x) => !/^\d+$/.test(x.typed))
+  return list.find((x) => low(x.stored).includes(letter)) ?? list.find((x) => low(x.typed).includes(letter)) ?? list[0] ?? l.same[0]
+}
 function search() {
-  const typed = $('q').value.trim()
-  const near = (list) => [...list].sort((a, b) => rank(b.word, typed) - rank(a.word, typed))
+  const typed = $('q').value.trim(), own = (w) => w.native === pressed?.native
+  const near = (list) => [...list].sort((a, b) => own(b) - own(a) || rank(b.word, typed) - rank(a.word, typed))
   show($('plain'), typed ? near(words.filter((w) => strip(w.word).includes(strip(typed)))) : [])
-  show($('ours'), typed ? filter(words, typed, (w) => w.word) : [], typed)
+  show($('ours'), typed ? near(filter(words, typed, (w) => w.word)) : [], typed)
   const letters = new Set(fold(typed)), found = new Set(typed ? filter(words, typed, (w) => w.word).map((w) => w.native) : [])
-  press(new Set(languages.filter((l) => { const k = fold(keys[l.code]); return [...k].some((c) => letters.has(c)) && (k.length === 1 || typed && (fold(typed).includes(k) || found.has(l.native))) }).map((l) => l.code)))
+  press(new Set(languages.filter((l) => { if (l === pressed) return true; const k = fold(keys[l.code]); return [...k].some((c) => letters.has(c)) && (k.length === 1 || typed && (fold(typed).includes(k) || found.has(l.native))) }).map((l) => l.code)))
 }
 let timer = 0
 const stop = () => { clearTimeout(timer); timer = -1 }
-$('q').addEventListener('input', () => { stop(); search() }); $('q').addEventListener('focus', stop)
+$('q').addEventListener('input', () => { stop(); pressed = null; search() }); $('q').addEventListener('focus', stop)
 const DEMO = ['ar', 'pl', 'hi', 'tr', 'ja', 'de', 'ko', 'vi', 'he', 'ru']
 function demo(i = 0) {
   const word = [...byCode.get(DEMO[i % DEMO.length]).same[0].typed]; let n = 0
@@ -109,7 +114,7 @@ speak(store.get('sameword-lang') ?? navigator.languages?.map((l) => l.split('-')
 try {
   const { keyboard } = await import('./keys3d.js')
   const kb = await keyboard($('keys'), languages.map((l) => l.code), keys, {
-    onPress(code) { stop(); $('q').value = byCode.get(code).same[0].typed; search(); $('q').scrollIntoView({ block: 'center' }) },
+    onPress(code) { stop(); pressed = byCode.get(code); $('q').value = sample(pressed).typed; search(); $('q').scrollIntoView({ block: 'center' }) },
     onHover(code) { $('hint').textContent = code ? `${byCode.get(code).native} · ${byCode.get(code).language}` : t('hint') },
   })
   press = kb.press; search()
