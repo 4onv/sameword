@@ -144,6 +144,8 @@ test('a mark after the last word does not hide the result', () => {
   }
   assert.deepEqual(find('New Cairo', 'cairo?'), [[4, 9]])
   assert.equal(rank('Anna Müller', 'muller, anna'), 1)
+  assert.deepEqual(['New York', 'New York City', 'In New York', 'York New', 'York'].map((t) => rank(t, 'new york?')), [3, 2, 1, 1, 0])
+  assert.equal(rank('كيف حالك', 'كيف حالك؟'), 3)
   // What has the mark too comes first, and a mark that is part of a name still counts.
   assert.deepEqual(filter(['What', 'What?'], 'what?'), ['What?', 'What'])
   assert.deepEqual(filter(['v1', 'v1.2'], 'v1.'), ['v1.2', 'v1'])
