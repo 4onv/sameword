@@ -26,3 +26,9 @@ for (const l of languages) test(`${l.language} (${l.code})`, () => {
   for (const { typed, stored, why } of l.same) assert.ok(includes(stored, typed), `"${typed}" should find "${stored}": ${why}`)
   for (const { typed, stored, why } of l.different) assert.ok(!includes(stored, typed), `"${typed}" should not find "${stored}": ${why}`)
 })
+
+test('the README files name everyone who helped', async () => {
+  const { build, people } = await import('../scripts/contributors.js')
+  for (const [file, text] of Object.entries(build())) assert.equal(readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), text, `${file} is out of date. Run \`npm run build\`.`)
+  for (const p of people()) for (const d of p.did) assert.ok(d.key && d.en && d.ar, `Say what ${p.login} did, in contributors.json`)
+})
