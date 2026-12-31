@@ -39,7 +39,9 @@ export async function keyboard(canvas, codes, letters, { onPress, onHover }) {
     const next = w / h > 1.5 ? 15 : 9
     if (next !== columns) { columns = next; const rows = Math.ceil(keys.length / columns); keys.forEach((k, i) => { const row = Math.floor(i / columns), inRow = Math.min(columns, keys.length - row * columns); k.body.position.x = i % columns - (inRow - 1) / 2; k.body.position.z = row - (rows - 1) / 2 }) }
     renderer.setSize(w, h, false); camera.aspect = w / h
-    const tilt = columns === 15 ? 0.86 : 1.02, span = columns === 15 ? 14.2 : 9.7, d = span / 2 / Math.tan(THREE.MathUtils.degToRad(13)) / camera.aspect
+    // The front row is the nearest and looks the widest, so the camera stands where that row still fits.
+    const tilt = columns === 15 ? 0.86 : 1.02, rows = Math.ceil(keys.length / columns), half = Math.tan(THREE.MathUtils.degToRad(13)) * camera.aspect
+    const d = (columns / 2 + 0.1) / half + (rows / 2) * Math.cos(tilt) + 0.33 * Math.sin(tilt)
     camera.position.set(0, Math.sin(tilt) * d, Math.cos(tilt) * d); camera.lookAt(0, 0, columns === 15 ? 0.1 : 0.35); camera.updateProjectionMatrix()
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)'), ray = new THREE.Raycaster(), pointer = new THREE.Vector2(), lean = { x: 0, y: 0 }
