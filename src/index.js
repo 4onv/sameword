@@ -260,9 +260,9 @@ export function rank(text, typed) {
   text = string(text).trim(); typed = string(typed).trim()
   if (!typed) return 1
   const r = fit(text, typed), words = unmarked(typed)
-  if (r || !words || words === typed) return r
+  if (r > 1 || !words || words === typed) return r
   const without = fit(text, words)
-  return without > 1 ? without - 1 : without
+  return Math.max(r, without > 1 ? without - 1 : without)
 }
 
 function fit(text, typed) {
