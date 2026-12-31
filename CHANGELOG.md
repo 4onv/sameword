@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- `rank()` puts a whole phrase with a mark after it, such as `New York?`, above results that only hold its words.
+
 ## 0.2.2
 
 - A question mark, a comma or a full stop after the last word no longer hides the result, in any script: كيف حالك؟ finds كيف حالك. Reported by a reader on Reddit.
