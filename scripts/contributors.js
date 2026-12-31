@@ -7,8 +7,8 @@ const repo = 'https://github.com/n3k4a-Edu/sameword', issues = repo + '/issues?q
 const languages = load(), keys = JSON.parse(read('scripts/keys.json')), arabic = new Intl.DisplayNames('ar', { type: 'language' })
 const checked = languages.filter((l) => l.reviewedBy.length).length
 const words = {
-  en: { count: `People who read and write them have checked ${checked} of the ${languages.length} languages so far.`, did: (l) => 'checked ' + l.language, you: 'You?', pick: 'Pick your language' },
-  ar: { count: `اللغات التي راجعها من يقرؤها ويكتبها حتى الآن: ${checked} من ${languages.length}.`, did: (l) => 'مراجعة ' + arabic.of(l.code), you: 'وأنت؟', pick: 'اختر لغتك' },
+  en: { count: `People who read and write them have checked ${checked} of the ${languages.length} languages so far.`, did: (l) => 'checked ' + l.language, you: 'You', pick: 'Pick your language' },
+  ar: { count: `اللغات التي راجعها من يقرؤها ويكتبها حتى الآن: ${checked} من ${languages.length}.`, did: (l) => 'مراجعة ' + arabic.of(l.code), you: 'أنت', pick: 'اختر لغتك' },
 }
 export function people() {
   const all = new Map(), add = (login, did) => {
@@ -23,10 +23,10 @@ export function people() {
 }
 function table(lang) {
   const t = words[lang]
-  const cell = (href, image, name, lines) => `    <td align="center" width="160"><a href="${href}"><img src="${image}" width="80" height="80" alt=""><br><b>${name}</b></a><br>${lines}</td>`
-  const cells = people().map((p) => cell('https://github.com/' + p.login, `https://github.com/${p.login}.png?size=160`, p.login,
-    p.did.map((d) => `<kbd>${d.key}</kbd> <a href="${repo}/pulls?q=is%3Apr+is%3Amerged+author%3A${p.login}">${d[lang]}</a>`).join('<br>')))
-  cells.push(cell(issues, repo + '/raw/main/docs/you.svg', t.you, t.pick))
+  const cell = (href, image, name, lines) => `    <td align="center" valign="top" width="160"><a href="${href}"><img src="${image}" width="100" height="100" alt=""><br><sub><b>${name}</b></sub></a><br>${lines}</td>`
+  const cells = people().map((p) => cell('https://github.com/' + p.login, `https://github.com/${p.login}.png?size=200`, p.login,
+    p.did.map((d) => `<kbd>${d.key}</kbd><br><sub><a href="${repo}/pulls?q=is%3Apr+is%3Amerged+author%3A${p.login}">${d[lang]}</a></sub>`).join('<br>')))
+  cells.push(cell(issues, repo + '/raw/main/docs/you.svg', t.you, `<kbd>?</kbd><br><sub>${t.pick}</sub>`))
   const rows = []
   for (let i = 0; i < cells.length; i += 5) rows.push('  <tr>\n' + cells.slice(i, i + 5).join('\n') + '\n  </tr>')
   return `${t.count}\n\n<table>\n${rows.join('\n')}\n</table>`
