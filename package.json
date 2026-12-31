@@ -37,7 +37,7 @@
   "files": ["src", "cjs", "languages", "bin", "NOTICE", "CHANGELOG.md"],
   "engines": { "node": ">=20" },
   "scripts": {
-    "build": "node scripts/build.js && node scripts/site.js",
+    "build": "node scripts/build.js && node scripts/site.js && node scripts/contributors.js",
     "test": "node --test",
     "prepack": "node scripts/build.js && node scripts/cjs.js",
     "checks": "cd checks && npm install --ignore-scripts --no-audit --no-fund && node run.js",

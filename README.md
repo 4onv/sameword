@@ -159,7 +159,7 @@ The examples are plain JSON in [languages/](languages), so you can use them from
 
 ## Is your language right?
 
-Each language is one small file. People who read them have checked [Turkish](https://github.com/n3k4a-Edu/sameword/pull/22), [Bengali](https://github.com/n3k4a-Edu/sameword/pull/38) and [Thai](https://github.com/n3k4a-Edu/sameword/pull/46). The other 72 still need that, and it is the most useful thing you can do here. Pick your language from the [open issues](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one lists the examples to check. [CONTRIBUTING.md](CONTRIBUTING.md) has the details. It takes a few minutes and no setup. Everyone who checked a language is named in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+Each language is one small file, and most of them still need someone who reads and writes them. That is the most useful thing you can do here. Pick your language from the [open issues](https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one lists the examples to check. It takes a few minutes and no setup. [CONTRIBUTING.md](CONTRIBUTING.md) has the details.
 
 ## What it does not do
 
@@ -168,6 +168,22 @@ Each language is one small file. People who read them have checked [Turkish](htt
 - It is generous with accents. Typing "año" also finds "ano", after the exact spelling. In Vietnamese, where tone marks carry much of the meaning, this brings many words together.
 - It is generous with spaces too. When nothing else fits, "notable" finds "no table".
 - It does not guess the language, so every rule holds for all of them. "ü" is also "ue" in Turkish names.
+
+## Contributors
+
+<!-- Made by scripts/contributors.js. -->
+People who read and write them have checked 3 of the 75 languages so far.
+
+<table>
+  <tr>
+    <td align="center" width="160"><a href="https://github.com/ar-amitabh"><img src="https://github.com/ar-amitabh.png?size=160" width="80" height="80" alt=""><br><b>ar-amitabh</b></a><br><kbd>হ</kbd> <a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Aar-amitabh">checked Bengali</a></td>
+    <td align="center" width="160"><a href="https://github.com/brawlokan12-maker"><img src="https://github.com/brawlokan12-maker.png?size=160" width="80" height="80" alt=""><br><b>brawlokan12-maker</b></a><br><kbd>ı</kbd> <a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Abrawlokan12-maker">checked Turkish</a></td>
+    <td align="center" width="160"><a href="https://github.com/namanraii"><img src="https://github.com/namanraii.png?size=160" width="80" height="80" alt=""><br><b>namanraii</b></a><br><kbd>Vue</kbd> <a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Anamanraii">wrote the Vue example</a></td>
+    <td align="center" width="160"><a href="https://github.com/Thakonkert"><img src="https://github.com/Thakonkert.png?size=160" width="80" height="80" alt=""><br><b>Thakonkert</b></a><br><kbd>น้</kbd> <a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3AThakonkert">checked Thai</a></td>
+    <td align="center" width="160"><a href="https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://github.com/n3k4a-Edu/sameword/raw/main/docs/you.svg" width="80" height="80" alt=""><br><b>You?</b></a><br>Pick your language</td>
+  </tr>
+</table>
+<!-- End of the contributors. -->
 
 ## License
 
