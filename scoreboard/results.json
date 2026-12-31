@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "languages": 75,
  "examples": 281,
  "rows": [
@@ -3848,7 +3848,7 @@
    "name": "minisearch",
    "settings": "prefix search",
    "version": "7.3.0",
-   "downloads": 31384146,
+   "downloads": 31929307,
    "alone": {
     "passed": 1,
     "missed": 177,
@@ -5626,11 +5626,11 @@
   {
    "name": "match-sorter",
    "settings": "threshold CONTAINS",
-   "version": "8.4.8",
-   "downloads": 20470352,
+   "version": "8.4.10",
+   "downloads": 20565574,
    "alone": {
-    "passed": 27,
-    "missed": 110,
+    "passed": 28,
+    "missed": 104,
     "confused": 3,
     "failing": {
      "ak": [
@@ -5663,21 +5663,6 @@
       ]
      ],
      "ar": [
-      [
-       "احمد",
-       "أحمد",
-       0
-      ],
-      [
-       "الاسلام",
-       "الإسلام",
-       0
-      ],
-      [
-       "القران",
-       "القرآن",
-       0
-      ],
       [
        "مكتبه",
        "مكتبة",
@@ -5739,11 +5724,6 @@
       ]
      ],
      "bg": [
-      [
-       "замък",
-       "за́мък",
-       0
-      ],
       [
        "на и",
        "на ѝ",
@@ -6152,11 +6132,6 @@
      ],
      "ru": [
       [
-       "замок",
-       "за́мок",
-       0
-      ],
-      [
        "мои",
        "мой",
        1
@@ -6270,13 +6245,6 @@
        0
       ]
      ],
-     "yo": [
-      [
-       "ojobo",
-       "Ọjọ́bọ",
-       0
-      ]
-     ],
      "zh": [
       [
        "汉语",
@@ -6384,7 +6352,7 @@
    "name": "flexsearch",
    "settings": "tokenize: forward",
    "version": "0.8.212",
-   "downloads": 5559159,
+   "downloads": 5552845,
    "alone": {
     "passed": 23,
     "missed": 87,
